@@ -107,7 +107,7 @@ void RenderingEngine::renderLoop() {
             processDirtyEnts();
         }
 
-        glm::mat4 projection = glm::ortho(-m_aspectRatio * m_UIScale, m_aspectRatio * m_UIScale, -m_UIScale, m_UIScale, -10.0f, 10.0f);
+        glm::mat4 projection = glm::ortho(-m_aspectRatio * m_UIScale, m_aspectRatio * m_UIScale, -m_UIScale, m_UIScale, RENDER_LAYER_MIN, RENDER_LAYER_MAX);
         //set global shader uniforms
         m_defaultShader->setUniform("projection", projection);
 

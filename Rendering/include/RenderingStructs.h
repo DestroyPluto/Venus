@@ -5,6 +5,7 @@
 namespace rendering{
 
     typedef enum entityType : uint8_t {
+        ENTITY_TYPE_BACKGROUND,
         ENTITY_TYPE_SPRITE_WORLD,
         ENTITY_TYPE_SPRITE_SCREEN,
         ENTITY_TYPE_TEXT
@@ -24,4 +25,14 @@ namespace rendering{
         const char* data; //either a texture path or text string depending on the entity type.
     } RenderingEntity;
 
+
+
+    //rendering layers and thier max z values.
+    static constexpr float RENDER_LAYER_MIN = -20.0f;
+    static constexpr float RENDER_LAYER_TEXT = -10.0f;
+    static constexpr float RENDER_LAYER_SCREEN = 0.0f;
+    static constexpr float RENDER_LAYER_WORLD = 10.0f;
+    static constexpr float RENDER_LAYER_BACKGROUND = 20.0f;
+    static constexpr float RENDER_LAYER_MAX = 30.0f;
+    
 }
