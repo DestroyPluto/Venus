@@ -22,44 +22,10 @@ void RenderCommand::update(const RenderingEntity& entity) {
 
     //clamp z to specific range depending on the entity type
     //there is probably a better/more elegant way to do this, but this works for now.
+    //this also assumes we are always in ortho mode
     glm::vec3 finalPosition = entity.transform.position;
-
-    switch (entity.type) {
-    case ENTITY_TYPE_SPRITE_WORLD:
-        if (finalPosition.z < RENDER_LAYER_SCREEN) {
-            finalPosition.z = RENDER_LAYER_SCREEN + 0.1f; //make sure it is above the screen layer.
-        }
-        else if (finalPosition.z > RENDER_LAYER_WORLD) {
-            finalPosition.z = RENDER_LAYER_WORLD;
-        }
-        break;
-    case ENTITY_TYPE_SPRITE_SCREEN:
-        if (finalPosition.z < RENDER_LAYER_TEXT) {
-            finalPosition.z = RENDER_LAYER_TEXT + 0.1f;
-        }
-        else if (finalPosition.z > RENDER_LAYER_SCREEN) {
-            finalPosition.z = RENDER_LAYER_SCREEN;
-        }
-        break;
-    case ENTITY_TYPE_BACKGROUND:
-        if (finalPosition.z < RENDER_LAYER_BACKGROUND) {
-            finalPosition.z = RENDER_LAYER_BACKGROUND + 0.1f;
-        }
-        else if (finalPosition.z > RENDER_LAYER_MAX) {
-            finalPosition.z = RENDER_LAYER_MAX;
-        }
-        break;
-    case ENTITY_TYPE_TEXT:
-        if (finalPosition.z < RENDER_LAYER_MIN) {
-            finalPosition.z = RENDER_LAYER_MIN + 0.1f;
-        }
-        else if (finalPosition.z > RENDER_LAYER_TEXT) {
-            finalPosition.z = RENDER_LAYER_TEXT;
-        }
-        break;
-    };
-
-
+    finalPosition.z = clampToLayer(finalPosition.z, entity.type);
+    
     m_modelMatrix = glm::mat4(1.0f);
     m_modelMatrix = glm::translate(m_modelMatrix, finalPosition);
     m_modelMatrix = glm::rotate(m_modelMatrix, glm::radians(entity.transform.rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
@@ -69,6 +35,21 @@ void RenderCommand::update(const RenderingEntity& entity) {
 
     m_vertexColour = entity.baseColour;
 
+}
+
+float RenderCommand::clampToLayer(float z, EntityType type) {
+    switch (type) {
+    case ENTITY_TYPE_BACKGROUND:
+        return glm::clamp(z, RENDER_LAYER_MIN, RENDER_LAYER_BACKGROUND);
+    case ENTITY_TYPE_SPRITE_WORLD:
+        return glm::clamp(z, RENDER_LAYER_BACKGROUND, RENDER_LAYER_WORLD);
+    case ENTITY_TYPE_SPRITE_SCREEN:
+        return glm::clamp(z, RENDER_LAYER_WORLD, RENDER_LAYER_SCREEN);
+    case ENTITY_TYPE_TEXT:
+        return glm::clamp(z, RENDER_LAYER_SCREEN, RENDER_LAYER_TEXT);
+    default:
+        return z; // No clamping for unknown types
+    }
 }
 
 void RenderCommand::execute() {

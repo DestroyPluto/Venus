@@ -110,7 +110,14 @@ void RenderingEngine::renderLoop() {
         glm::mat4 projection = glm::ortho(-m_aspectRatio * m_UIScale, m_aspectRatio * m_UIScale, -m_UIScale, m_UIScale, RENDER_LAYER_MIN, RENDER_LAYER_MAX);
         //set global shader uniforms
         m_defaultShader->setUniform("projection", projection);
+        
+        //global view matrix as well
+        glm::mat4 view = glm::mat4(1.0f);
+        view = glm::translate(view, glm::vec3(0.0f, 0.0f, -RENDER_LAYER_MAX)); // Move the camera back along the z-axis
+        m_defaultShader->setUniform("view", view);
 
+        glEnable(GL_DEPTH_TEST);
+        glDepthFunc(GL_LESS);
         //Render the scene
         glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);

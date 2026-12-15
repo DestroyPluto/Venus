@@ -16,6 +16,9 @@ namespace rendering {
         void update(const RenderingEntity& entity);
         void execute();
 
+    protected:
+        float clampToLayer(float z, EntityType type);
+
     private:
         uint32_t m_globalID;
         glm::mat4 m_modelMatrix;

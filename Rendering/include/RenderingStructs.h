@@ -27,12 +27,14 @@ namespace rendering{
 
 
 
-    //rendering layers and thier max z values.
-    static constexpr float RENDER_LAYER_MIN = -20.0f;
-    static constexpr float RENDER_LAYER_TEXT = -10.0f;
-    static constexpr float RENDER_LAYER_SCREEN = 0.0f;
+    //rendering layers and thier min z values.
+    static constexpr float RENDER_LAYER_MIN = -1.0f;
+    
+    static constexpr float RENDER_LAYER_BACKGROUND = 0.0f;
     static constexpr float RENDER_LAYER_WORLD = 10.0f;
-    static constexpr float RENDER_LAYER_BACKGROUND = 20.0f;
-    static constexpr float RENDER_LAYER_MAX = 30.0f;
+    static constexpr float RENDER_LAYER_SCREEN = 20.0f;
+    static constexpr float RENDER_LAYER_TEXT = 30.0f;
+
+    static constexpr float RENDER_LAYER_MAX = 40.0f;
     
 }
