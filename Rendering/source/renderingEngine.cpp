@@ -150,7 +150,7 @@ void RenderingEngine::updateRenderCommand(const RenderingEntity& entity, RenderC
 void RenderingEngine::createRenderCommand(const RenderingEntity& entity) {
     // Create a new render command for the entity
     RenderCommand command(entity, m_defaultShader);
-    auto[it, inserted] = m_renderedEnts.emplace(std::make_pair(entity.id, std::move(command)));
+    auto[it, inserted] = m_renderedEnts.insert(std::make_pair(entity.id, std::move(command)));
     
     if (!inserted) {
         printf("Failed to insert render command for entity ID: %d\n does it already exist?", entity.id);

@@ -29,7 +29,7 @@ public:
             
             glm::vec4(1.0f, 0.0f, 0.0f, 1.0f),
             {
-                glm::vec3(0.5f, 0.0f, 0.0f),
+                glm::vec3(100.0f, 0.0f, 0.0f),
                 glm::vec3(0.0f, 0.0f, 45.0f),
                 glm::vec3(100.0f, 100.0f, 1.0f)
             },
@@ -41,7 +41,7 @@ public:
             ENTITY_TYPE_SPRITE_SCREEN,
             glm::vec4(0.0f, 1.0f, 0.0f, 1.0f),
             {
-                glm::vec3(-0.5f, 0.0f, 0.0f),
+                glm::vec3(0.0f, 0.0f, 0.0f),
                 glm::vec3(0.0f, 0.0f, 0.0f),
                 glm::vec3(50.0f, 50.0f, 1.0f)
             },
@@ -78,7 +78,7 @@ public:
             }
             //update game
 
-            float speed = 100.0f;
+            float speed = 300.0f;
             //just to test the rendering engine, move the entity up when W is pressed.
             if (m_keyboard->isKeyDown(Keyboard::KEY_W)) {
                 m_entity.transform.position.y += (speed * updateTime->getDeltaTime());
