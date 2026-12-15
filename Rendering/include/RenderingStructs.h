@@ -4,10 +4,10 @@
 
 namespace rendering{
 
-    typedef enum entityType {
-        ENTITY_TYPE_GAME_OBJECT,
-        ENTITY_TYPE_UI_OBJECT,
-        ENTITY_TYPE_BACKGROUND_OBJECT
+    typedef enum entityType : uint8_t {
+        ENTITY_TYPE_SPRITE_WORLD,
+        ENTITY_TYPE_SPRITE_SCREEN,
+        ENTITY_TYPE_TEXT
     } EntityType;
 
     typedef struct Transform {
@@ -19,9 +19,9 @@ namespace rendering{
     typedef struct RenderingEntity {
         uint32_t id;
         EntityType type;
-        const char* TexturePath;
-        glm::vec4 colour;
+        glm::vec4 baseColour;
         Transform transform;
+        const char* data; //either a texture path or text string depending on the entity type.
     } RenderingEntity;
 
 }

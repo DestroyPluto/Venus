@@ -25,16 +25,29 @@ public:
         //dummy entity for testing
         m_entity = RenderingEntity {
             1,
-            ENTITY_TYPE_GAME_OBJECT,
-            "",
+            ENTITY_TYPE_SPRITE_WORLD,
+            
             glm::vec4(1.0f, 0.0f, 0.0f, 1.0f),
             {
                 glm::vec3(0.5f, 0.0f, 0.0f),
                 glm::vec3(0.0f, 0.0f, 45.0f),
                 glm::vec3(100.0f, 100.0f, 1.0f)
-            }
-            
+            },
+            "",
         };
+
+        m_UIEntity = RenderingEntity{
+            2,
+            ENTITY_TYPE_SPRITE_SCREEN,
+            glm::vec4(0.0f, 1.0f, 0.0f, 1.0f),
+            {
+                glm::vec3(-0.5f, 0.0f, 0.0f),
+                glm::vec3(0.0f, 0.0f, 0.0f),
+                glm::vec3(50.0f, 50.0f, 1.0f)
+            },
+            "",
+        };
+
     }
 
     void run() {
@@ -45,7 +58,7 @@ public:
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
 
-        m_renderingEngine->setDirtyEnts({m_entity});
+        m_renderingEngine->setDirtyEnts({m_entity, m_UIEntity});
         std::shared_ptr<TimeManager> updateTime = std::make_shared<TimeManager>();
         auto currentTime = std::chrono::high_resolution_clock::now();
         auto lastTime = std::chrono::high_resolution_clock::now();
@@ -91,6 +104,7 @@ private:
     std::shared_ptr<RenderingEngine> m_renderingEngine;
     std::shared_ptr<Keyboard> m_keyboard;
     RenderingEntity m_entity;
+    RenderingEntity m_UIEntity;
 
 };
 

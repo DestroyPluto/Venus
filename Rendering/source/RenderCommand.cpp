@@ -26,7 +26,7 @@ void RenderCommand::update(const RenderingEntity& entity) {
     m_modelMatrix = glm::rotate(m_modelMatrix, glm::radians(entity.transform.rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
     m_modelMatrix = glm::scale(m_modelMatrix, entity.transform.scale);
     if (auto shader = m_shader.lock()) {
-        shader->setUniform("colour", entity.colour);
+        shader->setUniform("colour", entity.baseColour);
         shader->setUniform("model", m_modelMatrix);
     }
 }
