@@ -3,10 +3,11 @@
 namespace engine {
     class TimeManager {
     public:
-        double getDeltaTime() { return m_deltaTime; }
-        void setDeltaTime(double deltaTime) { m_deltaTime = deltaTime; }
+        //return delta time in seconds.
+        double getDeltaTime() { return (double)(m_deltaTime) * 0.000000001L; }
+        void setDeltaTime(uint64_t deltaTime) { m_deltaTime = deltaTime; }
     private:
-        double m_deltaTime;
+        uint64_t m_deltaTime;
     };
 
 }

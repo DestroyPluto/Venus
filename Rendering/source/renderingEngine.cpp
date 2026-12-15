@@ -143,7 +143,6 @@ void RenderingEngine::processDirtyEnts() {
     m_isDirtyEnts.store(false, std::memory_order_release);
 }
 
-
 void RenderingEngine::updateRenderCommand(const RenderingEntity& entity, RenderCommand& command) {
     command.update(entity);
 }

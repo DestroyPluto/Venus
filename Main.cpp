@@ -45,7 +45,6 @@ public:
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
 
-
         m_renderingEngine->setDirtyEnts({m_entity});
         std::shared_ptr<TimeManager> updateTime = std::make_shared<TimeManager>();
         auto currentTime = std::chrono::high_resolution_clock::now();
@@ -55,7 +54,8 @@ public:
             auto currentTime = std::chrono::high_resolution_clock::now();
             auto delta = std::chrono::duration_cast<std::chrono::nanoseconds>(currentTime - lastTime);
             lastTime = currentTime;
-            double deltaTime = (double)delta.count() * 0.000000001L;
+
+            uint64_t deltaTime = delta.count();
             updateTime->setDeltaTime(deltaTime);
 
             shouldExit = m_renderingEngine->shouldStop();
