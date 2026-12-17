@@ -29,10 +29,15 @@ set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 
+SET(FT_DISABLE_ZLIB ON CACHE BOOL "" FORCE)
+SET(FT_DISABLE_PNG ON CACHE BOOL "" FORCE)
+set(FREETYPE_DIR "${CMAKE_SOURCE_DIR}/ThirdParty/freetype-2.15.0")
+
 add_subdirectory(Rendering)
 add_subdirectory(Engine)
 add_subdirectory(Math)
 add_subdirectory(${GLFW_DIR})
+add_subdirectory(${FREETYPE_DIR})
 
 find_package( OpenGL REQUIRED)
 
@@ -41,6 +46,7 @@ target_link_libraries(${PROJECT_NAME}
 	Rendering 
 	Engine
 	Math
+	freetype
 )
 
 # Copy all runtime DLL dependencies (including Rendering/Engine) next to Venus.exe

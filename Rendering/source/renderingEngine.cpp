@@ -122,8 +122,12 @@ void RenderingEngine::renderLoop() {
         glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
      
-        for (auto& [id, command] : m_renderedEnts) {
-            command.execute();
+        for (RenderCommand* command : m_worldEnts) {
+            command->execute();
+        }
+
+        for (RenderCommand* command : m_UIEnts) {
+            command->execute();
         }
 
         glfwSwapBuffers(m_window);
@@ -136,15 +140,16 @@ void RenderingEngine::processDirtyEnts() {
     for (const auto& entity : m_dirtyEnts) {
         
         //check if render command exists for this entity
-        auto it = m_renderedEnts.find(entity.id);
-        if (it != m_renderedEnts.end()) {
+        auto it = m_renderingEnts.find(entity.id);
+        if (it != m_renderingEnts.end()) {
             // Update existing render command
             updateRenderCommand(entity, it->second);
-        } else {
-            createRenderCommand(entity);
-            printf("Created Entity with ID: %d\n", entity.id);
-
+            continue;
         }
+
+        createRenderCommand(entity);
+        printf("Created Entity with ID: %d\n", entity.id);
+
     }
     m_dirtyEnts.clear();
     m_isDirtyEnts.store(false, std::memory_order_release);
@@ -157,10 +162,21 @@ void RenderingEngine::updateRenderCommand(const RenderingEntity& entity, RenderC
 void RenderingEngine::createRenderCommand(const RenderingEntity& entity) {
     // Create a new render command for the entity
     RenderCommand command(entity, m_defaultShader);
-    auto[it, inserted] = m_renderedEnts.insert(std::make_pair(entity.id, std::move(command)));
+
+    auto [it, inserted] = m_renderingEnts.emplace(std::make_pair(entity.id, std::move(command)));
     
     if (!inserted) {
-        printf("Failed to insert render command for entity ID: %d\n does it already exist?", entity.id);
+        printf("Failed to insert render command for entity ID: %d\n does it already exist? \n", entity.id);
+    }
+
+    switch (entity.type) {
+    case ENTITY_TYPE_SPRITE_SCREEN:
+    case ENTITY_TYPE_TEXT:
+        m_UIEnts.push_back(&it->second);
+        break;
+    default:
+        m_worldEnts.push_back(&it->second);
+        break;
     }
 
 }

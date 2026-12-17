@@ -20,6 +20,7 @@ add_library(Rendering SHARED
 
 target_include_directories(Rendering PUBLIC
 	${CMAKE_CURRENT_SOURCE_DIR}/include
+	${FREETYPE_DIR}/include
 )
 
 find_package(OpenGL REQUIRED)
@@ -28,6 +29,7 @@ target_link_libraries(Rendering PUBLIC
 	glfw
 	OpenGL::GL
 	Math
+	freetype
 )
 
 # Copy shaders folder to build output: <output>/Shaders

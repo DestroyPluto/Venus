@@ -55,7 +55,7 @@ public:
             {
                 glm::vec3(0.0f, 0.0f, 1.0),
                 glm::vec3(0.0f, 0.0f, 0.0f),
-                glm::vec3(1000.0f, 1000.0f, 1.0f)
+                glm::vec3(1400.0f, 1000.0f, 1.0f)
             },
             "",
         };
@@ -65,7 +65,7 @@ public:
             ENTITY_TYPE_TEXT,
             glm::vec4(1.0f, 1.0f, 1.0f, 1.0f),
             {
-                glm::vec3(0.0f, 0.0f, RENDER_LAYER_TEXT),
+                glm::vec3(100.0f, -400.0f, 1.0),
                 glm::vec3(0.0f, 0.0f, 0.0f),
                 glm::vec3(200.0f, 50.0f, 1.0f)
             },
@@ -82,7 +82,7 @@ public:
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
 
-        m_renderingEngine->setDirtyEnts({m_entity, m_UIEntity, m_backgroundEntity});
+        m_renderingEngine->setDirtyEnts({m_entity, m_UIEntity, m_backgroundEntity, m_textEntity});
         std::shared_ptr<TimeManager> updateTime = std::make_shared<TimeManager>();
         auto currentTime = std::chrono::high_resolution_clock::now();
         auto lastTime = std::chrono::high_resolution_clock::now();

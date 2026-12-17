@@ -34,7 +34,7 @@ namespace rendering {
                                                  0.5f,  0.5f, 0.0f, 
                                                  0.5f, -0.5f, 0.0f};
 
-    std::weak_ptr<Shader> m_shader;
+        std::weak_ptr<Shader> m_shader;
 
 
     };

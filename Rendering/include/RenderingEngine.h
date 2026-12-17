@@ -54,7 +54,11 @@ namespace rendering {
         static void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 
         std::vector<RenderingEntity> m_dirtyEnts;
-        std::unordered_map<uint32_t, RenderCommand> m_renderedEnts;
+        std::unordered_map<uint32_t, RenderCommand> m_renderingEnts;
+        
+        //render passess
+        std::vector<RenderCommand*> m_UIEnts;
+        std::vector<RenderCommand*> m_worldEnts;
 
         //Shaders
         std::shared_ptr<Shader> m_defaultShader;

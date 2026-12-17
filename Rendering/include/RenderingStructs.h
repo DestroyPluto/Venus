@@ -26,6 +26,11 @@ namespace rendering{
     } RenderingEntity;
 
 
+    typedef struct TextEntity : public RenderingEntity {
+        const char* fontPath;
+        float fontSize;
+    } TextEntity;
+
 
     //rendering layers and thier min z values.
     static constexpr float RENDER_LAYER_MIN = -1.0f;
