@@ -33,6 +33,7 @@ void TextRenderCommand::execute() {
 
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    
 
     glActiveTexture(GL_TEXTURE0);
     glBindVertexArray(m_VAO);

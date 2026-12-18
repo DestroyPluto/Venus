@@ -133,7 +133,7 @@ void RenderingEngine::renderLoop() {
 
 
         glEnable(GL_DEPTH_TEST);
-        glDepthFunc(GL_LESS);
+        glDepthFunc(GL_LEQUAL);
         //Render the scene
         glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -255,6 +255,7 @@ void RenderingEngine::loadShaders() {
 
 void RenderingEngine::close() {
     m_shouldStop.store(true, std::memory_order_release);
+
 }
 
 void RenderingEngine::loadFonts() {
@@ -269,15 +270,15 @@ void RenderingEngine::loadFonts() {
     m_fontMaps.emplace(std::string(FONT_MERRIWEATHER_BOLD_ITALIC_48.key), std::make_shared<FontMap>(FONT_MERRIWEATHER_BOLD_ITALIC_48));
 
 
-    m_fontMaps.emplace(std::string(FONT_IBM_PLEx_SANS_24.key), std::make_shared<FontMap>(FONT_IBM_PLEx_SANS_24));
-    m_fontMaps.emplace(std::string(FONT_IBM_PLEx_SANS_BOLD_24.key), std::make_shared<FontMap>(FONT_IBM_PLEx_SANS_BOLD_24));
-    m_fontMaps.emplace(std::string(FONT_IBM_PLEx_SANS_ITALIC_24.key), std::make_shared<FontMap>(FONT_IBM_PLEx_SANS_ITALIC_24));
-    m_fontMaps.emplace(std::string(FONT_IBM_PLEx_SANS_BOLD_ITALIC_24.key), std::make_shared<FontMap>(FONT_IBM_PLEx_SANS_BOLD_ITALIC_24));
+    m_fontMaps.emplace(std::string(FONT_IBM_PLEX_MONO_24.key), std::make_shared<FontMap>(FONT_IBM_PLEX_MONO_24));
+    m_fontMaps.emplace(std::string(FONT_IBM_PLEX_MONO_BOLD_24.key), std::make_shared<FontMap>(FONT_IBM_PLEX_MONO_BOLD_24));
+    m_fontMaps.emplace(std::string(FONT_IBM_PLEX_MONO_ITALIC_24.key), std::make_shared<FontMap>(FONT_IBM_PLEX_MONO_ITALIC_24));
+    m_fontMaps.emplace(std::string(FONT_IBM_PLEX_MONO_BOLD_ITALIC_24.key), std::make_shared<FontMap>(FONT_IBM_PLEX_MONO_BOLD_ITALIC_24));
 
-    m_fontMaps.emplace(std::string(FONT_IBM_PLEx_SANS_48.key), std::make_shared<FontMap>(FONT_IBM_PLEx_SANS_48));
-    m_fontMaps.emplace(std::string(FONT_IBM_PLEx_SANS_BOLD_48.key), std::make_shared<FontMap>(FONT_IBM_PLEx_SANS_BOLD_48));
-    m_fontMaps.emplace(std::string(FONT_IBM_PLEx_SANS_ITALIC_48.key), std::make_shared<FontMap>(FONT_IBM_PLEx_SANS_ITALIC_48));
-    m_fontMaps.emplace(std::string(FONT_IBM_PLEx_SANS_BOLD_ITALIC_48.key), std::make_shared<FontMap>(FONT_IBM_PLEx_SANS_BOLD_ITALIC_48));
+    m_fontMaps.emplace(std::string(FONT_IBM_PLEX_MONO_48.key), std::make_shared<FontMap>(FONT_IBM_PLEX_MONO_48));
+    m_fontMaps.emplace(std::string(FONT_IBM_PLEX_MONO_BOLD_48.key), std::make_shared<FontMap>(FONT_IBM_PLEX_MONO_BOLD_48));
+    m_fontMaps.emplace(std::string(FONT_IBM_PLEX_MONO_ITALIC_48.key), std::make_shared<FontMap>(FONT_IBM_PLEX_MONO_ITALIC_48));
+    m_fontMaps.emplace(std::string(FONT_IBM_PLEX_MONO_BOLD_ITALIC_48.key), std::make_shared<FontMap>(FONT_IBM_PLEX_MONO_BOLD_ITALIC_48));
 
 }
 

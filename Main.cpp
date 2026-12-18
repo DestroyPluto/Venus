@@ -68,9 +68,10 @@ public:
                 glm::vec3(1.0, 1.0f, 1.0f)
             },
             UI_ANCHOR_LEFT,
-            FONT_MERRIWEATHER_48,
-            "Hello World!",
+            FONT_IBM_PLEX_MONO_BOLD_ITALIC_48,
+            "HelloWorld!",
         };
+
 
     }
 

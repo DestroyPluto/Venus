@@ -74,15 +74,15 @@ namespace rendering{
 
 
     //monospace fonts
-    static constexpr FontType FONT_IBM_PLEx_SANS_24 = { "IBM-PlEX-SANS_24", "Fonts/IBMPlexSans-regular.ttf", 24.0f };
-    static constexpr FontType FONT_IBM_PLEx_SANS_BOLD_24 = { "IBM-PlEX-SANS_Bold_24", "Fonts/IBMPlexSans-Bold.ttf", 24.0f };
-    static constexpr FontType FONT_IBM_PLEx_SANS_ITALIC_24 = { "IBM-PlEX-SANS_Italic_24", "Fonts/IBMPlexSans-Italic.ttf", 24.0f };
-    static constexpr FontType FONT_IBM_PLEx_SANS_BOLD_ITALIC_24 = { "IBM-PlEX-SANS_Bold_Italic_24", "Fonts/IBMPlexSans-BoldItalic.ttf", 24.0f };
+    static constexpr FontType FONT_IBM_PLEX_MONO_24 = { "IBM-PLEX-MONO_24", "Fonts/IBMPlexMono-regular.ttf", 24.0f };
+    static constexpr FontType FONT_IBM_PLEX_MONO_BOLD_24 = { "IBM-PLEX-MONO_Bold_24", "Fonts/IBMPlexMono-Bold.ttf", 24.0f };
+    static constexpr FontType FONT_IBM_PLEX_MONO_ITALIC_24 = { "IBM-PLEX-MONO_Italic_24", "Fonts/IBMPlexMono-Italic.ttf", 24.0f };
+    static constexpr FontType FONT_IBM_PLEX_MONO_BOLD_ITALIC_24 = { "IBM-PLEX-MONO_Bold_Italic_24", "Fonts/IBMPlexMono-BoldItalic.ttf", 24.0f };
 
-    static constexpr FontType FONT_IBM_PLEx_SANS_48 = { "IBM-PlEX-SANS_48", "Fonts/IBMPlexSans-regular.ttf", 48.0f };
-    static constexpr FontType FONT_IBM_PLEx_SANS_BOLD_48 = { "IBM-PlEX-SANS_Bold_48", "Fonts/IBMPlexSans-Bold.ttf", 48.0f };
-    static constexpr FontType FONT_IBM_PLEx_SANS_ITALIC_48 = { "IBM-PlEX-SANS_Italic_48", "Fonts/IBMPlexSans-Italic.ttf", 48.0f };
-    static constexpr FontType FONT_IBM_PLEx_SANS_BOLD_ITALIC_48 = { "IBM-PlEX-SANS_Bold_Italic_48", "Fonts/IBMPlexSans-BoldItalic.ttf", 48.0f };
+    static constexpr FontType FONT_IBM_PLEX_MONO_48 = { "IBM-PLEX-MONO_48", "Fonts/IBMPlexMono-regular.ttf", 48.0f };
+    static constexpr FontType FONT_IBM_PLEX_MONO_BOLD_48 = { "IBM-PLEX-MONO_Bold_48", "Fonts/IBMPlexMono-Bold.ttf", 48.0f };
+    static constexpr FontType FONT_IBM_PLEX_MONO_ITALIC_48 = { "IBM-PLEX-MONO_Italic_48", "Fonts/IBMPlexMono-Italic.ttf", 48.0f };
+    static constexpr FontType FONT_IBM_PLEX_MONO_BOLD_ITALIC_48 = { "IBM-PLEX-MONO_Bold_Italic_48", "Fonts/IBMPlexMono-BoldItalic.ttf", 48.0f };
 
     static constexpr FontType FONT_DEFAULT = FONT_MERRIWEATHER_24;
 }
