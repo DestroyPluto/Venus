@@ -1,7 +1,7 @@
 #include "RenderingEngine.h"
 #include <cassert>
 #include "glm/gtc/matrix_transform.hpp"
-
+#include "TextRenderCommand.h"
 
 using namespace rendering;
 
@@ -82,6 +82,7 @@ void RenderingEngine::start() {
     glfwSetFramebufferSizeCallback(m_window, framebuffer_size_callback);
 
     loadShaders();
+    loadFonts();
 
     m_isInitialized.store(true, std::memory_order_release);
 
@@ -91,7 +92,7 @@ void RenderingEngine::start() {
 
 }
 
-void RenderingEngine::setDirtyEnts(std::vector<RenderingEntity> dirtyEnts) {
+void RenderingEngine::setDirtyEnts(std::vector<DirtyEntity> dirtyEnts) {
     std::lock_guard<std::mutex> lock(m_RenderingMutex);
     m_dirtyEnts.insert(m_dirtyEnts.end(), std::make_move_iterator(dirtyEnts.begin()), std::make_move_iterator(dirtyEnts.end()));
     m_isDirtyEnts.store(true, std::memory_order_release);
@@ -110,6 +111,9 @@ void RenderingEngine::renderLoop() {
         glm::mat4 projection = glm::ortho(-m_aspectRatio * m_UIScale, m_aspectRatio * m_UIScale, -m_UIScale, m_UIScale, RENDER_LAYER_MIN, RENDER_LAYER_MAX);
         //set global shader uniforms
         m_defaultShader->setUniform("projection", projection);
+
+        glm::mat4 textProjection = glm::ortho(0.0f, 800.0f, 0.0f, 600.0f, RENDER_LAYER_MIN, RENDER_LAYER_MAX);
+        m_textShader->setUniform("projection", projection);
         
         //global view matrix as well
         glm::mat4 view = glm::mat4(1.0f);
@@ -130,6 +134,11 @@ void RenderingEngine::renderLoop() {
             command->execute();
         }
 
+        for (RenderCommand* command : m_textEnts) {
+            command->execute();
+        }
+        
+
         glfwSwapBuffers(m_window);
         glfwPollEvents();
     }
@@ -139,17 +148,21 @@ void RenderingEngine::processDirtyEnts() {
     std::lock_guard<std::mutex> lock(m_RenderingMutex);
     for (const auto& entity : m_dirtyEnts) {
         
+        std::visit([&](const auto& entity) {
+            auto it = m_renderingEnts.find(entity.id);
+            if (it != m_renderingEnts.end()) {
+                // Update existing render command
+                updateRenderCommand(entity, *it->second);
+                return;
+            }
+
+            createRenderCommands(entity);
+            printf("Created Entity with ID: %d\n", entity.id);
+
+            }, entity);
+
         //check if render command exists for this entity
-        auto it = m_renderingEnts.find(entity.id);
-        if (it != m_renderingEnts.end()) {
-            // Update existing render command
-            updateRenderCommand(entity, it->second);
-            continue;
-        }
-
-        createRenderCommand(entity);
-        printf("Created Entity with ID: %d\n", entity.id);
-
+        
     }
     m_dirtyEnts.clear();
     m_isDirtyEnts.store(false, std::memory_order_release);
@@ -159,23 +172,50 @@ void RenderingEngine::updateRenderCommand(const RenderingEntity& entity, RenderC
     command.update(entity);
 }
 
-void RenderingEngine::createRenderCommand(const RenderingEntity& entity) {
-    // Create a new render command for the entity
-    RenderCommand command(entity, m_defaultShader);
+void RenderingEngine::createBasicRenderCommand(const RenderingEntity& entity) {
+    auto [it, inserted] = m_renderingEnts.emplace(std::make_pair(entity.id, std::make_unique<RenderCommand>(entity, m_defaultShader)));
 
-    auto [it, inserted] = m_renderingEnts.emplace(std::make_pair(entity.id, std::move(command)));
+    m_worldEnts.push_back(it->second.get());
+}
+
+void RenderingEngine::createScreenRenderCommand(const RenderingEntity& entity) {
+    auto [it, inserted] = m_renderingEnts.emplace(std::make_pair(entity.id, std::make_unique<RenderCommand>(entity, m_defaultShader)));
     
-    if (!inserted) {
-        printf("Failed to insert render command for entity ID: %d\n does it already exist? \n", entity.id);
+    m_UIEnts.push_back(it->second.get());
+}
+
+void RenderingEngine::createTextRenderCommand(const RenderingEntity& entity) {
+
+    TextEntity textEntity = static_cast<const TextEntity&>(entity);
+
+    auto fontMapIt = m_fontMaps.find(textEntity.font.key);
+
+    if (fontMapIt == m_fontMaps.end()) {
+        printf("Font map not found for path: %s\n", textEntity.font.fontPath);
+        return;
     }
+
+    std::weak_ptr<FontMap> fontMap = fontMapIt->second;
+
+    auto [it, inserted] = m_renderingEnts.emplace(std::make_pair(entity.id, 
+        std::make_unique<TextRenderCommand>(textEntity,
+            m_textShader, fontMap
+            )));
+
+    m_textEnts.push_back(static_cast<TextRenderCommand*>(it->second.get()));
+}
+
+void RenderingEngine::createRenderCommands(const RenderingEntity& entity) {
 
     switch (entity.type) {
     case ENTITY_TYPE_SPRITE_SCREEN:
+        createScreenRenderCommand(entity);
+        break;
     case ENTITY_TYPE_TEXT:
-        m_UIEnts.push_back(&it->second);
+        createTextRenderCommand(entity);
         break;
     default:
-        m_worldEnts.push_back(&it->second);
+        createBasicRenderCommand(entity);
         break;
     }
 
@@ -183,10 +223,16 @@ void RenderingEngine::createRenderCommand(const RenderingEntity& entity) {
 
 void RenderingEngine::loadShaders() {
     m_defaultShader = std::make_shared<Shader>("shaders/Basic.vert", "shaders/Basic.frag");
+    m_textShader = std::make_shared<Shader>("shaders/Text.vert", "shaders/Text.frag");
 }
 
 void RenderingEngine::close() {
     m_shouldStop.store(true, std::memory_order_release);
+}
+
+void RenderingEngine::loadFonts() {
+    m_fontMaps.emplace(std::string(FONT_ARIAL_48.key), std::make_shared<FontMap>(FONT_ARIAL_48));
+    m_fontMaps.emplace(std::string(FONT_ARIAL_24.key), std::make_shared<FontMap>(FONT_ARIAL_24));
 }
 
 RenderingEngine::~RenderingEngine() {

@@ -1,6 +1,8 @@
 #pragma once
 #include <cstdint>
 #include <glm/glm.hpp>
+#include <variant>
+#include <string>
 
 namespace rendering{
 
@@ -22,15 +24,22 @@ namespace rendering{
         EntityType type;
         glm::vec4 baseColour;
         Transform transform;
-        const char* data; //either a texture path or text string depending on the entity type.
     } RenderingEntity;
 
-
-    typedef struct TextEntity : public RenderingEntity {
+    typedef struct fontType {
+        const char* key;
         const char* fontPath;
         float fontSize;
+    } FontType;
+
+    typedef struct TextEntity : public RenderingEntity {
+        FontType font;
+        const char* text;
     } TextEntity;
 
+
+
+    typedef std::variant<RenderingEntity, TextEntity> DirtyEntity;
 
     //rendering layers and thier min z values.
     static constexpr float RENDER_LAYER_MIN = -1.0f;
@@ -41,5 +50,8 @@ namespace rendering{
     static constexpr float RENDER_LAYER_TEXT = 30.0f;
 
     static constexpr float RENDER_LAYER_MAX = 40.0f;
-    
+
+    static constexpr FontType FONT_ARIAL_48 = { "ARIAL_48","Fonts/arial.ttf", 48.0f };
+    static constexpr FontType FONT_ARIAL_24 = { "ARIAL_24","Fonts/arial.ttf", 24.0f };
+    static constexpr FontType FONT_DEFAULT = FONT_ARIAL_48;
 }

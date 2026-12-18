@@ -33,7 +33,6 @@ public:
                 glm::vec3(0.0f, 0.0f, 45.0f),
                 glm::vec3(100.0f, 100.0f, 1.0f)
             },
-            "",
         };
 
         m_UIEntity = RenderingEntity{
@@ -45,7 +44,6 @@ public:
                 glm::vec3(0.0f, 0.0f, 0.0f),
                 glm::vec3(50.0f, 50.0f, 1.0f)
             },
-            "",
         };
 
         m_backgroundEntity = RenderingEntity{
@@ -57,18 +55,18 @@ public:
                 glm::vec3(0.0f, 0.0f, 0.0f),
                 glm::vec3(1400.0f, 1000.0f, 1.0f)
             },
-            "",
         };
 
-        m_textEntity = RenderingEntity{
+        m_textEntity = TextEntity{
             4,
             ENTITY_TYPE_TEXT,
-            glm::vec4(1.0f, 1.0f, 1.0f, 1.0f),
+            glm::vec4(0.0f, 0.5f, 0.0f, 1.0f),
             {
-                glm::vec3(100.0f, -400.0f, 1.0),
+                glm::vec3(0.0f, 0.0f, 1.0),
                 glm::vec3(0.0f, 0.0f, 0.0f),
-                glm::vec3(200.0f, 50.0f, 1.0f)
+                glm::vec3(1.0, 1.0f, 1.0f)
             },
+            FONT_ARIAL_48,
             "Hello World!",
         };
 
@@ -130,7 +128,7 @@ private:
 
     RenderingEntity m_entity;
     RenderingEntity m_UIEntity;
-    RenderingEntity m_textEntity;
+    TextEntity m_textEntity;
     RenderingEntity m_backgroundEntity;
 
 };

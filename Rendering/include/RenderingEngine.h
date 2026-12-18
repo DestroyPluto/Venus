@@ -9,6 +9,11 @@
 #include "RenderCommand.h"
 #include "RenderingStructs.h"
 #include "Shader.h"
+#include "FontMap.h"
+#include <memory>
+#include "TextRenderCommand.h"
+#include <variant>
+#include <string>
 
 namespace rendering {
 
@@ -27,18 +32,23 @@ namespace rendering {
         void setMouseCallback(std::function<void(double, double)> callback) { m_mouseCallback = std::move(callback); }
         void setMouseButtonCallback(std::function<void(int, int)> callback) { m_mouseButtonCallback = std::move(callback); }
         bool shouldStop() const { return m_shouldStop.load(std::memory_order_acquire); }
-        void setDirtyEnts(std::vector<RenderingEntity> dirtyEnts);
+        void setDirtyEnts(std::vector<DirtyEntity> dirtyEnts);
     private:
         void start();
         void renderLoop();
 
         void loadShaders();
 
+        void loadFonts();
 
         void processDirtyEnts();
 
         void updateRenderCommand(const RenderingEntity& entity, RenderCommand& command);
-        void createRenderCommand(const RenderingEntity& entity);
+        void createRenderCommands(const RenderingEntity& entity);
+        void createBasicRenderCommand(const RenderingEntity& entity);
+        void createScreenRenderCommand(const RenderingEntity& entity);
+        void createTextRenderCommand(const RenderingEntity& entity);
+
         GLFWwindow* m_window = nullptr;
 
         std::atomic<bool>m_shouldStop{ false };
@@ -53,15 +63,20 @@ namespace rendering {
         static void mouse_button_callback(GLFWwindow* window, int button, int action, int mods);
         static void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 
-        std::vector<RenderingEntity> m_dirtyEnts;
-        std::unordered_map<uint32_t, RenderCommand> m_renderingEnts;
+        std::vector<DirtyEntity> m_dirtyEnts;
+        std::unordered_map<uint32_t, std::unique_ptr<RenderCommand>> m_renderingEnts;
         
+        std::unordered_map<std::string, std::shared_ptr<FontMap>> m_fontMaps;
+
         //render passess
         std::vector<RenderCommand*> m_UIEnts;
         std::vector<RenderCommand*> m_worldEnts;
+        std::vector<TextRenderCommand*> m_textEnts;
 
         //Shaders
         std::shared_ptr<Shader> m_defaultShader;
+        std::shared_ptr<Shader> m_textShader;
+
         float m_aspectRatio = 1.0f; // Default aspect ratio
         const float m_UIScale = 500.0f;
     };

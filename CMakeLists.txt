@@ -66,3 +66,13 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
 		"$<TARGET_FILE_DIR:${PROJECT_NAME}>/Shaders"
 	COMMENT "Copying shader files to output directory"
 )
+
+# Copy Fonts folder to build output: <output>/Fonts
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+	COMMAND ${CMAKE_COMMAND} -E make_directory
+		"$<TARGET_FILE_DIR:${PROJECT_NAME}>/Fonts"
+	COMMAND ${CMAKE_COMMAND} -E copy_directory
+		"${CMAKE_SOURCE_DIR}/Rendering/Fonts"
+		"$<TARGET_FILE_DIR:${PROJECT_NAME}>/Fonts"
+	COMMENT "Copying font files to output directory"
+)

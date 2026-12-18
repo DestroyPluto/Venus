@@ -13,18 +13,21 @@ namespace rendering {
     class RenderCommand {
     public:
         RenderCommand(const RenderingEntity& entity, std::weak_ptr<Shader> shader);
-        void update(const RenderingEntity& entity);
-        void execute();
+        virtual void update(const RenderingEntity& entity);
+        virtual void execute();
+        virtual ~RenderCommand() = default;
 
     protected:
         float clampToLayer(float z, EntityType type);
+        std::weak_ptr<Shader> m_shader;
+        glm::vec4 m_vertexColour;
+
 
     private:
         uint32_t m_globalID;
-        glm::mat4 m_modelMatrix;
-        glm::vec4 m_vertexColour;
         //geometry?
         std::unique_ptr<Geometry> m_geometry;
+        glm::mat4 m_modelMatrix;
         //just a square for now.
         std::vector<float> m_DefaultVertexData {-0.5f, -0.5f, 0.0f,
                                                 -0.5f,  0.5f, 0.0f, 
@@ -34,7 +37,6 @@ namespace rendering {
                                                  0.5f,  0.5f, 0.0f, 
                                                  0.5f, -0.5f, 0.0f};
 
-        std::weak_ptr<Shader> m_shader;
 
 
     };
