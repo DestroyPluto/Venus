@@ -2,6 +2,7 @@
 #include <cassert>
 #include "glm/gtc/matrix_transform.hpp"
 #include "TextRenderCommand.h"
+#include "UIRenderCommand.h"
 
 using namespace rendering;
 
@@ -44,6 +45,7 @@ void RenderingEngine::framebuffer_size_callback(GLFWwindow* window, int width, i
     if (renderingEngine) {
         renderingEngine->m_aspectRatio = static_cast<float>(width) / static_cast<float>(height);
         glViewport(0, 0, width, height);
+        renderingEngine->m_updateUIAnchors = true;
     }
 }
 
@@ -107,18 +109,28 @@ void RenderingEngine::renderLoop() {
         if (m_isDirtyEnts.load(std::memory_order_acquire)) {
             processDirtyEnts();
         }
+        if (m_updateUIAnchors) {
+            float left = -m_aspectRatio * m_UIScale;
+            float right = m_aspectRatio * m_UIScale;
+            float top = m_UIScale;
+            float bottom = -m_UIScale;
 
-        glm::mat4 projection = glm::ortho(-m_aspectRatio * m_UIScale, m_aspectRatio * m_UIScale, -m_UIScale, m_UIScale, RENDER_LAYER_MIN, RENDER_LAYER_MAX);
+            m_uiAnchors = glm::vec4(left, top, right, bottom);
+        }
+        
+        glm::mat4 orthoProjection = glm::ortho(-m_aspectRatio * m_UIScale, m_aspectRatio * m_UIScale, -m_UIScale, m_UIScale, RENDER_LAYER_MIN, RENDER_LAYER_MAX);
+        glm::mat4 perspectiveProjection = glm::perspective(glm::radians(45.0f), m_aspectRatio, 0.1f, 100.0f);
         //set global shader uniforms
-        m_defaultShader->setUniform("projection", projection);
-
-        glm::mat4 textProjection = glm::ortho(0.0f, 800.0f, 0.0f, 600.0f, RENDER_LAYER_MIN, RENDER_LAYER_MAX);
-        m_textShader->setUniform("projection", projection);
+        m_defaultShader->setUniform("projection", perspectiveProjection);
+        m_UIShader->setUniform("projection", orthoProjection);
+        m_textShader->setUniform("projection", orthoProjection);
         
         //global view matrix as well
         glm::mat4 view = glm::mat4(1.0f);
         view = glm::translate(view, glm::vec3(0.0f, 0.0f, -RENDER_LAYER_MAX)); // Move the camera back along the z-axis
         m_defaultShader->setUniform("view", view);
+        m_UIShader->setUniform("view", view);
+
 
         glEnable(GL_DEPTH_TEST);
         glDepthFunc(GL_LESS);
@@ -131,14 +143,20 @@ void RenderingEngine::renderLoop() {
         }
 
         for (RenderCommand* command : m_UIEnts) {
+            if (m_updateUIAnchors) {
+                command->updateAnchor(m_uiAnchors);
+            }
             command->execute();
         }
 
         for (RenderCommand* command : m_textEnts) {
+            if (m_updateUIAnchors) {
+                command->updateAnchor(m_uiAnchors);
+            }
             command->execute();
         }
         
-
+        m_updateUIAnchors = false;
         glfwSwapBuffers(m_window);
         glfwPollEvents();
     }
@@ -146,6 +164,8 @@ void RenderingEngine::renderLoop() {
 
 void RenderingEngine::processDirtyEnts() {
     std::lock_guard<std::mutex> lock(m_RenderingMutex);
+    m_uiAnchors = glm::vec4(-m_aspectRatio * m_UIScale, m_UIScale, m_aspectRatio * m_UIScale, -m_UIScale);
+    
     for (const auto& entity : m_dirtyEnts) {
         
         std::visit([&](const auto& entity) {
@@ -173,15 +193,21 @@ void RenderingEngine::updateRenderCommand(const RenderingEntity& entity, RenderC
 }
 
 void RenderingEngine::createBasicRenderCommand(const RenderingEntity& entity) {
-    auto [it, inserted] = m_renderingEnts.emplace(std::make_pair(entity.id, std::make_unique<RenderCommand>(entity, m_defaultShader)));
+    auto [it, inserted] = m_renderingEnts.emplace(std::make_pair(entity.id, 
+        std::make_unique<RenderCommand>(entity, m_defaultShader)));
 
     m_worldEnts.push_back(it->second.get());
 }
 
 void RenderingEngine::createScreenRenderCommand(const RenderingEntity& entity) {
-    auto [it, inserted] = m_renderingEnts.emplace(std::make_pair(entity.id, std::make_unique<RenderCommand>(entity, m_defaultShader)));
+
+    UIEntity uiEntity = static_cast<const UIEntity&>(entity);
+
+    auto [it, inserted] = m_renderingEnts.emplace(std::make_pair(entity.id, 
+        std::make_unique<UIRenderCommand>(uiEntity, m_uiAnchors, m_UIShader)));
     
     m_UIEnts.push_back(it->second.get());
+    it->second->updateAnchor(m_uiAnchors);
 }
 
 void RenderingEngine::createTextRenderCommand(const RenderingEntity& entity) {
@@ -198,7 +224,7 @@ void RenderingEngine::createTextRenderCommand(const RenderingEntity& entity) {
     std::weak_ptr<FontMap> fontMap = fontMapIt->second;
 
     auto [it, inserted] = m_renderingEnts.emplace(std::make_pair(entity.id, 
-        std::make_unique<TextRenderCommand>(textEntity,
+        std::make_unique<TextRenderCommand>(textEntity,m_uiAnchors,
             m_textShader, fontMap
             )));
 
@@ -223,6 +249,7 @@ void RenderingEngine::createRenderCommands(const RenderingEntity& entity) {
 
 void RenderingEngine::loadShaders() {
     m_defaultShader = std::make_shared<Shader>("shaders/Basic.vert", "shaders/Basic.frag");
+    m_UIShader = std::make_shared<Shader>("shaders/Basic.vert", "shaders/Basic.frag");
     m_textShader = std::make_shared<Shader>("shaders/Text.vert", "shaders/Text.frag");
 }
 
@@ -231,8 +258,27 @@ void RenderingEngine::close() {
 }
 
 void RenderingEngine::loadFonts() {
-    m_fontMaps.emplace(std::string(FONT_ARIAL_48.key), std::make_shared<FontMap>(FONT_ARIAL_48));
-    m_fontMaps.emplace(std::string(FONT_ARIAL_24.key), std::make_shared<FontMap>(FONT_ARIAL_24));
+    m_fontMaps.emplace(std::string(FONT_MERRIWEATHER_24.key), std::make_shared<FontMap>(FONT_MERRIWEATHER_24));
+    m_fontMaps.emplace(std::string(FONT_MERRIWEATHER_BOLD_24.key), std::make_shared<FontMap>(FONT_MERRIWEATHER_BOLD_24));
+    m_fontMaps.emplace(std::string(FONT_MERRIWEATHER_ITALIC_24.key), std::make_shared<FontMap>(FONT_MERRIWEATHER_ITALIC_24));
+    m_fontMaps.emplace(std::string(FONT_MERRIWEATHER_BOLD_ITALIC_24.key), std::make_shared<FontMap>(FONT_MERRIWEATHER_BOLD_ITALIC_24));
+    
+    m_fontMaps.emplace(std::string(FONT_MERRIWEATHER_48.key), std::make_shared<FontMap>(FONT_MERRIWEATHER_48));
+    m_fontMaps.emplace(std::string(FONT_MERRIWEATHER_BOLD_48.key), std::make_shared<FontMap>(FONT_MERRIWEATHER_BOLD_48));
+    m_fontMaps.emplace(std::string(FONT_MERRIWEATHER_ITALIC_48.key), std::make_shared<FontMap>(FONT_MERRIWEATHER_ITALIC_48));
+    m_fontMaps.emplace(std::string(FONT_MERRIWEATHER_BOLD_ITALIC_48.key), std::make_shared<FontMap>(FONT_MERRIWEATHER_BOLD_ITALIC_48));
+
+
+    m_fontMaps.emplace(std::string(FONT_IBM_PLEx_SANS_24.key), std::make_shared<FontMap>(FONT_IBM_PLEx_SANS_24));
+    m_fontMaps.emplace(std::string(FONT_IBM_PLEx_SANS_BOLD_24.key), std::make_shared<FontMap>(FONT_IBM_PLEx_SANS_BOLD_24));
+    m_fontMaps.emplace(std::string(FONT_IBM_PLEx_SANS_ITALIC_24.key), std::make_shared<FontMap>(FONT_IBM_PLEx_SANS_ITALIC_24));
+    m_fontMaps.emplace(std::string(FONT_IBM_PLEx_SANS_BOLD_ITALIC_24.key), std::make_shared<FontMap>(FONT_IBM_PLEx_SANS_BOLD_ITALIC_24));
+
+    m_fontMaps.emplace(std::string(FONT_IBM_PLEx_SANS_48.key), std::make_shared<FontMap>(FONT_IBM_PLEx_SANS_48));
+    m_fontMaps.emplace(std::string(FONT_IBM_PLEx_SANS_BOLD_48.key), std::make_shared<FontMap>(FONT_IBM_PLEx_SANS_BOLD_48));
+    m_fontMaps.emplace(std::string(FONT_IBM_PLEx_SANS_ITALIC_48.key), std::make_shared<FontMap>(FONT_IBM_PLEx_SANS_ITALIC_48));
+    m_fontMaps.emplace(std::string(FONT_IBM_PLEx_SANS_BOLD_ITALIC_48.key), std::make_shared<FontMap>(FONT_IBM_PLEx_SANS_BOLD_ITALIC_48));
+
 }
 
 RenderingEngine::~RenderingEngine() {

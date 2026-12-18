@@ -4,11 +4,11 @@
 
 using namespace rendering;
 
-TextRenderCommand::TextRenderCommand(const TextEntity& entity, std::weak_ptr<Shader> shader, 
+TextRenderCommand::TextRenderCommand(const TextEntity& entity, glm::vec4 uiAnchours, std::weak_ptr<Shader> shader,
                                     std::weak_ptr<FontMap> fontMap)
-    : RenderCommand(entity, shader), m_text(entity.text), m_fontMap(fontMap), 
-    m_position(entity.transform.position) {
-    
+    : UIRenderCommand(entity, uiAnchours, shader), m_text(entity.text), m_fontMap(fontMap)
+    {
+
     //create the VAO/VBO used for rendering the glyphs
     glGenVertexArrays(1, &m_VAO);
     glGenBuffers(1, &m_VBO);
@@ -23,7 +23,7 @@ TextRenderCommand::TextRenderCommand(const TextEntity& entity, std::weak_ptr<Sha
 }
 
 void TextRenderCommand::update(const RenderingEntity& entity) {
-    RenderCommand::update(entity);
+    UIRenderCommand::update(entity);
     m_text = static_cast<const TextEntity&>(entity).text;
 }
 
@@ -41,8 +41,8 @@ void TextRenderCommand::execute() {
         return;
     }
 
-    float x = m_position.x;
-    float y = m_position.y;
+    float x = m_position.x + m_offset.x;
+    float y = m_position.y + m_offset.y;
 
     for (char c : std::string_view(m_text)) {
         const Character* ch = m_fontMap.lock()->getCharacter(c);

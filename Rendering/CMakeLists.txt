@@ -16,7 +16,7 @@ add_library(Rendering SHARED
 "source/RenderCommand.cpp" 
 "source/Geometry.cpp" 
 "source/glad.c"
-"source/Shader.cpp" "include/FontMap.h" "source/FontMap.cpp" "include/TextRenderCommand.h" "source/TextRenderCommand.cpp")
+"source/Shader.cpp" "include/FontMap.h" "source/FontMap.cpp" "include/TextRenderCommand.h" "source/TextRenderCommand.cpp" "include/UIRenderCommand.h" "source/UIRenderCommand.cpp")
 
 target_include_directories(Rendering PUBLIC
 	${CMAKE_CURRENT_SOURCE_DIR}/include

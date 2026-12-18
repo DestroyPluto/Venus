@@ -75,9 +75,14 @@ namespace rendering {
 
         //Shaders
         std::shared_ptr<Shader> m_defaultShader;
+        std::shared_ptr<Shader> m_UIShader;
         std::shared_ptr<Shader> m_textShader;
 
         float m_aspectRatio = 1.0f; // Default aspect ratio
         const float m_UIScale = 500.0f;
+
+        glm::vec4 m_uiAnchors;
+        bool m_updateUIAnchors = true;
+
     };
 }
