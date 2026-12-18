@@ -2,6 +2,20 @@
 
 using namespace engine;
 
-Engine::Engine() {
-    //do nothing
+Engine::Engine(std::shared_ptr<Keyboard> keyboard, std::shared_ptr<TimeManager> timeManager) 
+    : m_keyboard(keyboard), m_timeManager(timeManager) {
+    m_playerEntity = Player();
+    m_Entities.push_back(&m_playerEntity);
+}
+
+void Engine::update() {
+
+    EntityContext context;
+    context.keyboard = m_keyboard;
+    context.timeManager = m_timeManager;
+
+    for (Entity* entity : m_Entities) {
+        entity->update(context);
+    }
+
 }

@@ -14,8 +14,13 @@ project(Engine)
 add_library(Engine SHARED 
 "source/Engine.cpp" 
 "source/Keyboard.cpp"
-)
+"source/Entity.cpp"
+ "include/Player.h" "source/Player.cpp" "include/EngineStructs.h")
 
 target_include_directories(Engine PUBLIC
 	${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_link_libraries(Engine PUBLIC 
+	Math
 )

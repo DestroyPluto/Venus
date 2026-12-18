@@ -15,6 +15,8 @@ endif()
 
 project("Venus")
 
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+
 # Add source to this project's executable.
 add_executable (${PROJECT_NAME}  "Main.cpp")
 
@@ -50,12 +52,12 @@ target_link_libraries(${PROJECT_NAME}
 )
 
 # Copy all runtime DLL dependencies (including Rendering/Engine) next to Venus.exe
-add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-	COMMAND ${CMAKE_COMMAND} -E copy_if_different
-		$<TARGET_RUNTIME_DLLS:${PROJECT_NAME}>
-		$<TARGET_FILE_DIR:${PROJECT_NAME}>
-	COMMAND_EXPAND_LISTS
-) 
+#add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+#	COMMAND ${CMAKE_COMMAND} -E copy_if_different
+#		$<TARGET_RUNTIME_DLLS:${PROJECT_NAME}>
+#		$<TARGET_FILE_DIR:${PROJECT_NAME}>
+#	COMMAND_EXPAND_LISTS
+#) 
 
 # Copy shaders folder to build output: <output>/Shaders
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
@@ -64,7 +66,7 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
 	COMMAND ${CMAKE_COMMAND} -E copy_directory
 		"${CMAKE_SOURCE_DIR}/Rendering/Shaders"
 		"$<TARGET_FILE_DIR:${PROJECT_NAME}>/Shaders"
-	COMMENT "Copying shader files to output directory"
+	COMMENT "Copying shader files to output directory\n"
 )
 
 # Copy Fonts folder to build output: <output>/Fonts
@@ -74,5 +76,5 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
 	COMMAND ${CMAKE_COMMAND} -E copy_directory
 		"${CMAKE_SOURCE_DIR}/Rendering/Fonts"
 		"$<TARGET_FILE_DIR:${PROJECT_NAME}>/Fonts"
-	COMMENT "Copying font files to output directory"
+	COMMENT "Copying font files to output directory\n"
 )

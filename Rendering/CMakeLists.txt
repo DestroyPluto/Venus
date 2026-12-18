@@ -16,7 +16,10 @@ add_library(Rendering SHARED
 "source/RenderCommand.cpp" 
 "source/Geometry.cpp" 
 "source/glad.c"
-"source/Shader.cpp" "include/FontMap.h" "source/FontMap.cpp" "include/TextRenderCommand.h" "source/TextRenderCommand.cpp" "include/UIRenderCommand.h" "source/UIRenderCommand.cpp")
+"source/Shader.cpp" 
+"source/FontMap.cpp" 
+"source/TextRenderCommand.cpp" 
+"source/UIRenderCommand.cpp")
 
 target_include_directories(Rendering PUBLIC
 	${CMAKE_CURRENT_SOURCE_DIR}/include
@@ -38,6 +41,6 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
 		"$<TARGET_FILE_DIR:${PROJECT_NAME}>/Shaders"
 	COMMAND ${CMAKE_COMMAND} -E copy_directory
 		"${CMAKE_SOURCE_DIR}/Rendering/Shaders"
-		"$<TARGET_FILE_DIR:${PROJECT_NAME}>/../Shaders"
-	COMMENT "Copying shader files to output directory"
+		"$<TARGET_FILE_DIR:${PROJECT_NAME}>/Shaders"
+	COMMENT "Copying shader files to output directory\n"
 )
