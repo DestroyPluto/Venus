@@ -31,9 +31,6 @@ void TextRenderCommand::execute() {
     m_shader.lock()->Bind();
     m_shader.lock()->setUniform("colour", m_vertexColour);
 
-    glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-    
 
     glActiveTexture(GL_TEXTURE0);
     glBindVertexArray(m_VAO);
@@ -75,6 +72,5 @@ void TextRenderCommand::execute() {
     glBindVertexArray(0);
     glBindTexture(GL_TEXTURE_2D, 0);
 
-    glDisable(GL_BLEND); //reset state
     
 }

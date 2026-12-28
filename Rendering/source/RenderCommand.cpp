@@ -54,6 +54,7 @@ float RenderCommand::clampToLayer(float z, EntityType type) {
 
 void RenderCommand::execute() {
     //only render if there is a valid shader to use.
+    
     if (auto shader = m_shader.lock()) {
         shader->Bind();
         shader->setUniform("colour", m_vertexColour);
