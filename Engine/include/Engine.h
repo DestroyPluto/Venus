@@ -5,11 +5,10 @@
 #include <vector>
 #include "Entity.h"
 #include "Player.h"
+#include "UIEntity.h"
 
 
 namespace engine {
-
-
 
     class Engine {
     public:
@@ -17,9 +16,7 @@ namespace engine {
         Engine(std::shared_ptr<Keyboard> keyboard, std::shared_ptr<TimeManager> timeManager);
         void update();
 
-
-
-        std::vector<Entity*> geEntities() { return m_Entities; }
+        std::vector<Entity*> getEntities() { return m_Entities; }
 
     private:
         std::shared_ptr<Keyboard> m_keyboard;
@@ -28,6 +25,7 @@ namespace engine {
         std::vector<Entity*> m_Entities;
 
         Player m_playerEntity;
+        UIEntity m_UIEntity; //just to test the implementaion
         
     };
 }

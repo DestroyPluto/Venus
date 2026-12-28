@@ -6,6 +6,11 @@ Engine::Engine(std::shared_ptr<Keyboard> keyboard, std::shared_ptr<TimeManager> 
     : m_keyboard(keyboard), m_timeManager(timeManager) {
     m_playerEntity = Player();
     m_Entities.push_back(&m_playerEntity);
+
+    m_UIEntity = UIEntity();
+    m_Entities.push_back(&m_UIEntity);
+
+
 }
 
 void Engine::update() {

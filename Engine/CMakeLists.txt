@@ -15,7 +15,7 @@ add_library(Engine SHARED
 "source/Engine.cpp" 
 "source/Keyboard.cpp"
 "source/Entity.cpp"
- "include/Player.h" "source/Player.cpp" "include/EngineStructs.h")
+ "include/Player.h" "source/Player.cpp" "include/EngineStructs.h"   "include/UIEntity.h" "source/UIEntity.cpp" "include/GUID.h" "source/GUID.cpp")
 
 target_include_directories(Engine PUBLIC
 	${CMAKE_CURRENT_SOURCE_DIR}/include

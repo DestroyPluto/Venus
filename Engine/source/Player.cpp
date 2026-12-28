@@ -15,22 +15,22 @@ void Player::update(EntityContext dep) {
 
     float speed = 25.0f * timeManager->getDeltaTime(); // Movement speed
 
-    if (keyboard->isKeyDown(Keyboard::KEY_W)) {
+    if (keyboard->isKeyDown(PLAYER_UP)) {
         m_position.y += speed;
         setDirty(true);
     }
 
-    if (keyboard->isKeyDown(Keyboard::KEY_S)) {
+    if (keyboard->isKeyDown(PLAYER_DOWN)) {
         m_position.y -= speed;
         setDirty(true);
     }
 
-    if (keyboard->isKeyDown(Keyboard::KEY_A)) {
+    if (keyboard->isKeyDown(PLAYER_LEFT)) {
         m_position.x -= speed;
         setDirty(true);
     }
 
-    if (keyboard->isKeyDown(Keyboard::KEY_D)) {
+    if (keyboard->isKeyDown(PLAYER_RIGHT)) {
         m_position.x += speed;
         setDirty(true);
     }

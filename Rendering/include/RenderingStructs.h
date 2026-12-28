@@ -28,7 +28,7 @@ namespace rendering{
     } Transform;
 
     typedef struct RenderingEntity {
-        uint32_t id;
+        uint64_t id;
         EntityType type;
         glm::vec4 baseColour;
         Transform transform;
@@ -46,7 +46,7 @@ namespace rendering{
 
     typedef struct TextEntity : public UIEntity {
         FontType font;
-        const char* text;
+        std::string text;
     } TextEntity;
 
     typedef std::variant<RenderingEntity, TextEntity, UIEntity> DirtyEntity;

@@ -7,6 +7,7 @@
 #include "TimeManager.h"
 #include <chrono>
 #include "Engine.h"
+#include "UIEntity.h"
 
 using namespace rendering;
 using namespace engine;
@@ -54,8 +55,9 @@ public:
                 shouldExit = true;
             }
             m_engine->update();
-            if (m_engine->geEntities().size() > 0){
-                createRenderingEntities(m_engine->geEntities());
+
+            if (m_engine->getEntities().size() > 0){
+                createRenderingEntities(m_engine->getEntities());
             }
         }
 
@@ -82,15 +84,22 @@ private:
                 continue;
             }
 
-            RenderingEntity ent{};
+            if (e->isUIEntity()) {
                 
-            ent.id = e->getId();
-            ent.type = ENTITY_TYPE_SPRITE_WORLD;
-            ent.transform.position = e->getPosition();
-            ent.transform.rotation = e->getRotation();
-            ent.transform.scale = e->getScale();
-            ent.baseColour = e->getColour();
+                engine::UIEntity* uiEntity = static_cast<engine::UIEntity*>(e);
+                rendering::UIEntity ent = createRenderingUIEntity(uiEntity);
+                dirtyEntities.push_back(ent);
+                e->setDirty(false);
+                
+                if (uiEntity->getText().length() > 0) {
+                    rendering::TextEntity textEnt = createRenderingTextEntity(uiEntity);
+                    dirtyEntities.push_back(textEnt);
+                }
+                
+                continue;
+            }
 
+            RenderingEntity ent = createRenderingEntity(e);
             dirtyEntities.push_back(ent);
             e->setDirty(false);
 
@@ -98,6 +107,100 @@ private:
 
         m_renderingEngine->setDirtyEnts(dirtyEntities);
 
+    }
+
+    rendering::UIEntity createRenderingUIEntity(engine::UIEntity* e) {
+        rendering::UIEntity ent{};
+        ent.id = e->getId().getGUIDAsInt();
+        ent.type = ENTITY_TYPE_SPRITE_SCREEN;
+        ent.transform.position = e->getPosition();
+        ent.transform.rotation = e->getRotation();
+        ent.transform.scale = e->getScale();
+        ent.baseColour = e->getColour();
+        ent.anchor = (rendering::UIAnchor)e->getAnchor();
+        return ent;
+    }
+
+    rendering::TextEntity createRenderingTextEntity(Entity* e) {
+        engine::UIEntity* uiEntity = static_cast<engine::UIEntity*>(e);
+        rendering::TextEntity ent{};
+
+        //text entities are childrend of the UI entity, so we create a new 
+        //GUID for them based on the parent UI entity's GUID.
+        GUID textGuid = GUID(uiEntity->getId());
+        ent.id = textGuid.getGUIDAsInt();
+        
+        ent.type = ENTITY_TYPE_TEXT;
+        ent.transform.position = calculateTextPosition(uiEntity);
+        ent.transform.rotation = uiEntity->getRotation();
+        ent.transform.scale = uiEntity->getScale();
+        ent.baseColour = uiEntity->getFontColour();
+        ent.anchor = (rendering::UIAnchor)uiEntity->getAnchor();
+        ent.font = findFontType(uiEntity->getFontDetails()); 
+        ent.text = uiEntity->getText();
+        return ent;
+    }
+
+    glm::vec3 calculateTextPosition(engine::UIEntity* e) {
+        glm::vec3 parentPos = e->getPosition();
+        float parentHeight = e->getScale().y;
+        float parentWidth = e->getScale().x;
+
+        glm::vec3 textPos = parentPos;
+        textPos.x -= parentWidth / 2.0f;
+        return textPos;
+    }
+
+    //TODO: make this more elegant
+    FontType findFontType(const FontDetails& fontDetails) {
+        static constexpr FontType fonts[2][2][4] = {
+            { 
+                {
+                    FONT_MERRIWEATHER_24,
+                    FONT_MERRIWEATHER_BOLD_24,
+                    FONT_MERRIWEATHER_ITALIC_24,
+                    FONT_MERRIWEATHER_BOLD_ITALIC_24
+                },
+                {
+                    FONT_MERRIWEATHER_48,
+                    FONT_MERRIWEATHER_BOLD_48,
+                    FONT_MERRIWEATHER_ITALIC_48,
+                    FONT_MERRIWEATHER_BOLD_ITALIC_48
+                }
+            },
+            {
+                {
+                
+                    FONT_IBM_PLEX_MONO_24,
+                    FONT_IBM_PLEX_MONO_BOLD_24,
+                    FONT_IBM_PLEX_MONO_ITALIC_24,
+                    FONT_IBM_PLEX_MONO_BOLD_ITALIC_24
+                },
+                {
+                    FONT_IBM_PLEX_MONO_48,
+                    FONT_IBM_PLEX_MONO_BOLD_48,
+                    FONT_IBM_PLEX_MONO_ITALIC_48,
+                    FONT_IBM_PLEX_MONO_BOLD_ITALIC_48
+                }
+                
+            }
+        };
+
+        int sizeIndex = fontDetails.size == 24 ? 0 : 1;
+        const int styleIndex = (fontDetails.bold ? 1 : 0) + (fontDetails.italic ? 2 : 0);
+        return fonts[fontDetails.monospace ? 1 : 0][sizeIndex][styleIndex];
+    }
+
+    RenderingEntity createRenderingEntity(Entity* e) {
+        RenderingEntity ent{};
+
+        ent.id = e->getId().getGUIDAsInt();
+        ent.type = ENTITY_TYPE_SPRITE_WORLD;
+        ent.transform.position = e->getPosition();
+        ent.transform.rotation = e->getRotation();
+        ent.transform.scale = e->getScale();
+        ent.baseColour = e->getColour();
+        return ent;
     }
 
 };

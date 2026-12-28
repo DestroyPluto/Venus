@@ -38,7 +38,7 @@ void TextRenderCommand::execute() {
     glActiveTexture(GL_TEXTURE0);
     glBindVertexArray(m_VAO);
 
-    if (!m_text || !m_fontMap.lock()) {
+    if (m_text.empty() || !m_fontMap.lock()) {
         return;
     }
 

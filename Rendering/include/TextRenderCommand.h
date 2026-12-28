@@ -10,7 +10,7 @@ namespace rendering {
         void update(const RenderingEntity& entity) override;
         void execute() override;
     private:
-        const char* m_text;
+        std::string m_text;
         uint32_t m_VBO;
         uint32_t m_VAO;
         std::weak_ptr<FontMap> m_fontMap;
