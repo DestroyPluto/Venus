@@ -109,6 +109,7 @@ private:
 
     }
 
+
     rendering::UIEntity createRenderingUIEntity(engine::UIEntity* e) {
         rendering::UIEntity ent{};
         ent.id = e->getId().getGUIDAsInt();
@@ -143,11 +144,11 @@ private:
 
     glm::vec3 calculateTextPosition(engine::UIEntity* e) {
         glm::vec3 parentPos = e->getPosition();
-        float parentHeight = e->getScale().y;
         float parentWidth = e->getScale().x;
-
+        float textHeight = e->getFontDetails().size;
         glm::vec3 textPos = parentPos;
         textPos.x -= parentWidth / 2.0f;
+        textPos.y -= textHeight / 4.0f;
         return textPos;
     }
 
