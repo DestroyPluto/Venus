@@ -12,7 +12,7 @@ namespace engine {
         std::string getText() const { return m_text; }
         FontDetails getFontDetails() const { return m_fontDetails; }
         glm::vec4 getFontColour() const { return m_fontColour; }
-        
+        void setText(const std::string& text) { m_text = text; setDirty(true); }
     private:
         UIAnchor m_anchor = UI_ANCHOR_CENTER; //default to center, can be changed later.
         std::string m_text;

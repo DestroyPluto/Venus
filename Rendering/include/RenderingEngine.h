@@ -64,7 +64,7 @@ namespace rendering {
         static void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 
         std::vector<DirtyEntity> m_dirtyEnts;
-        std::unordered_map<uint32_t, std::unique_ptr<RenderCommand>> m_renderingEnts;
+        std::unordered_map<uint64_t, std::unique_ptr<RenderCommand>> m_renderingEnts;
         
         std::unordered_map<std::string, std::shared_ptr<FontMap>> m_fontMaps;
 

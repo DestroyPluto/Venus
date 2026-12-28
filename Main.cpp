@@ -84,25 +84,14 @@ private:
                 continue;
             }
 
-            if (e->isUIEntity()) {
-                
-                engine::UIEntity* uiEntity = static_cast<engine::UIEntity*>(e);
-                rendering::UIEntity ent = createRenderingUIEntity(uiEntity);
-                dirtyEntities.push_back(ent);
-                e->setDirty(false);
-                
-                if (uiEntity->getText().length() > 0) {
-                    rendering::TextEntity textEnt = createRenderingTextEntity(uiEntity);
-                    dirtyEntities.push_back(textEnt);
+            handleEntity(e, dirtyEntities);
+
+            const std::vector<Entity*> children = e->getChildren();
+            if (children.size() > 0) {
+                for (Entity* child : children) {
+                    handleEntity(child, dirtyEntities);
                 }
-                
-                continue;
             }
-
-            RenderingEntity ent = createRenderingEntity(e);
-            dirtyEntities.push_back(ent);
-            e->setDirty(false);
-
         }
 
         m_renderingEngine->setDirtyEnts(dirtyEntities);
@@ -110,7 +99,41 @@ private:
     }
 
 
-    rendering::UIEntity createRenderingUIEntity(engine::UIEntity* e) {
+    void handleEntity(Entity* e, std::vector<DirtyEntity>& dirtyEntities) const {
+        if (e->isUIEntity()) {
+
+            engine::UIEntity* uiEntity = static_cast<engine::UIEntity*>(e);
+            rendering::UIEntity ent = createRenderingUIEntity(uiEntity);
+            dirtyEntities.push_back(ent);
+            e->setDirty(false);
+
+            if (uiEntity->getText().length() > 0) {
+                rendering::TextEntity textEnt = createRenderingTextEntity(uiEntity);
+                dirtyEntities.push_back(textEnt);
+            }
+
+            return;
+        }
+
+        RenderingEntity ent = createRenderingEntity(e);
+        dirtyEntities.push_back(ent);
+        e->setDirty(false);
+
+    }
+
+    RenderingEntity createRenderingEntity(Entity* e) const {
+        RenderingEntity ent{};
+
+        ent.id = e->getId().getGUIDAsInt();
+        ent.type = ENTITY_TYPE_SPRITE_WORLD;
+        ent.transform.position = e->getPosition();
+        ent.transform.rotation = e->getRotation();
+        ent.transform.scale = e->getScale();
+        ent.baseColour = e->getColour();
+        return ent;
+    }
+
+    rendering::UIEntity createRenderingUIEntity(engine::UIEntity* e) const {
         rendering::UIEntity ent{};
         ent.id = e->getId().getGUIDAsInt();
         ent.type = ENTITY_TYPE_SPRITE_SCREEN;
@@ -122,7 +145,7 @@ private:
         return ent;
     }
 
-    rendering::TextEntity createRenderingTextEntity(Entity* e) {
+    rendering::TextEntity createRenderingTextEntity(Entity* e) const {
         engine::UIEntity* uiEntity = static_cast<engine::UIEntity*>(e);
         rendering::TextEntity ent{};
 
@@ -142,7 +165,7 @@ private:
         return ent;
     }
 
-    glm::vec3 calculateTextPosition(engine::UIEntity* e) {
+    glm::vec3 calculateTextPosition(engine::UIEntity* e) const {
         glm::vec3 parentPos = e->getPosition();
         float parentWidth = e->getScale().x;
         float textHeight = e->getFontDetails().size;
@@ -153,7 +176,7 @@ private:
     }
 
     //TODO: make this more elegant
-    FontType findFontType(const FontDetails& fontDetails) {
+    FontType findFontType(const FontDetails& fontDetails) const{
         static constexpr FontType fonts[2][2][4] = {
             { 
                 {
@@ -190,18 +213,6 @@ private:
         int sizeIndex = fontDetails.size == 24 ? 0 : 1;
         const int styleIndex = (fontDetails.bold ? 1 : 0) + (fontDetails.italic ? 2 : 0);
         return fonts[fontDetails.monospace ? 1 : 0][sizeIndex][styleIndex];
-    }
-
-    RenderingEntity createRenderingEntity(Entity* e) {
-        RenderingEntity ent{};
-
-        ent.id = e->getId().getGUIDAsInt();
-        ent.type = ENTITY_TYPE_SPRITE_WORLD;
-        ent.transform.position = e->getPosition();
-        ent.transform.rotation = e->getRotation();
-        ent.transform.scale = e->getScale();
-        ent.baseColour = e->getColour();
-        return ent;
     }
 
 };

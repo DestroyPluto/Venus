@@ -177,7 +177,7 @@ void RenderingEngine::processDirtyEnts() {
             }
 
             createRenderCommands(entity);
-            printf("Created Entity with ID: %d\n", entity.id);
+            printf("Created Entity with ID: %lld\n", entity.id);
 
             }, entity);
 

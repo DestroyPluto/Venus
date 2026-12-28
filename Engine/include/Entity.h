@@ -25,7 +25,8 @@ namespace engine {
         void setDirty(bool dirty) { m_dirty = dirty; }
 
         bool isUIEntity() const { return m_isUIEntity; }
-
+        const std::vector<Entity*>& getChildren() const { return m_children; }
+        void addChild(Entity* child) { m_children.push_back(child); }
 
     protected:
         glm::vec3 m_position;
@@ -37,5 +38,6 @@ namespace engine {
     private:
         GUID m_id;
         bool m_dirty;
+        std::vector<Entity*> m_children;
     };
 }

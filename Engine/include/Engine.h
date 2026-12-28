@@ -26,6 +26,7 @@ namespace engine {
 
         Player m_playerEntity;
         UIEntity m_UIEntity; //just to test the implementaion
+        UIEntity m_UIEntity2; //testing children
         
     };
 }

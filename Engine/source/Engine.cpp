@@ -10,7 +10,9 @@ Engine::Engine(std::shared_ptr<Keyboard> keyboard, std::shared_ptr<TimeManager> 
     m_UIEntity = UIEntity();
     m_Entities.push_back(&m_UIEntity);
 
-
+    m_UIEntity2 = UIEntity();
+    m_UIEntity2.setText("Child Entity");
+    m_UIEntity.addChild(&m_UIEntity2);
 }
 
 void Engine::update() {
