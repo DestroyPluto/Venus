@@ -7,7 +7,7 @@
 #include "Entity.h"
 #include "Player.h"
 #include "UIEntity.h"
-#include "Button.h"
+#include "Menu.h"
 
 namespace engine {
 
@@ -27,7 +27,7 @@ namespace engine {
         std::vector<Entity*> m_Entities;
 
         Player m_playerEntity;
-        Button m_UIEntity; //just to test the implementaion
+        Menu m_mainMenu;
         
     };
 }

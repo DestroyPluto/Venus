@@ -2,20 +2,19 @@
 
 using namespace engine;
 
-Engine::Engine(std::shared_ptr<Keyboard> keyboard, std::shared_ptr<TimeManager> timeManager, std::shared_ptr<Mouse> mouse) 
+Engine::Engine(std::shared_ptr<Keyboard> keyboard, std::shared_ptr<TimeManager> timeManager, std::shared_ptr<Mouse> mouse)
     : m_keyboard(keyboard)
     , m_timeManager(timeManager)
-    , m_mouse(mouse) 
-    , m_UIEntity("Click Me", glm::vec3(100.0f, 100.0f, 0.0f), glm::vec3(230.0f, 60.0f, 1.0f)) {
+    , m_mouse(mouse)
+    , m_playerEntity()
+    , m_mainMenu() {
 
-    m_playerEntity = Player();
     m_Entities.push_back(&m_playerEntity);
+    m_Entities.push_back(&m_mainMenu);
 
-    m_Entities.push_back(&m_UIEntity);
-
-    m_UIEntity.setOnClickCallback([](Button& b, EntityContext dep) {
-        printf("Button clicked\n");
-    });
+    m_mainMenu.addMenuItem("Start Game", []() { printf("Start Game\n"); });
+    m_mainMenu.addMenuItem("Options", []() { printf("Options\n"); });
+    m_mainMenu.addMenuItem("Exit", []() { printf("Exit\n"); });
 
 }
 
@@ -28,7 +27,11 @@ void Engine::update() {
 
     for (Entity* entity : m_Entities) {
         entity->update(context);
+        if (entity->getChildren().size() > 0) {
+            for (Entity* child : entity->getChildren()) {
+                child->update(context);
+            }
+        }
     }
-
 
 }

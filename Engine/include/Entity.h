@@ -39,10 +39,10 @@ namespace engine {
 
         glm::vec4 m_colour;
         bool m_isUIEntity = false; //default to false, only UIEntity will set this to true.
+        std::vector<Entity*> m_children;
     private:
         GUID m_id;
         bool m_dirty;
-        std::vector<Entity*> m_children;
         Entity* m_parent = nullptr;
     };
 }

@@ -14,6 +14,12 @@ GUID::GUID(GUID& parent) {
     m_childGuid = s_nextChildGuid++;
 }
 
+GUID::GUID(const GUID& other) {
+    m_BaseGuid = other.m_BaseGuid;
+    m_childGuid = other.m_childGuid;
+    m_nextChildGuid = other.m_nextChildGuid;
+}
+
 std::string GUID::getGUID() const { 
     return std::to_string(m_BaseGuid) + "." + std::to_string(m_childGuid); 
 }

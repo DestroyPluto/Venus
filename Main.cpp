@@ -94,19 +94,14 @@ private:
 
             handleEntity(e, dirtyEntities);
 
-            const std::vector<Entity*> children = e->getChildren();
-            if (children.size() > 0) {
-                for (Entity* child : children) {
-                    handleEntity(child, dirtyEntities);
-                }
-            }
+
         }
 
         m_renderingEngine->setDirtyEnts(dirtyEntities);
 
     }
 
-    void handleEntity(Entity* e, std::vector<DirtyEntity>& dirtyEntities) const {
+    void handleEntity(Entity* e, std::vector<DirtyEntity>& dirtyEntities) {
         if (e->isUIEntity()) {
 
             engine::UIEntity* uiEntity = static_cast<engine::UIEntity*>(e);
@@ -119,12 +114,21 @@ private:
                 dirtyEntities.push_back(textEnt);
             }
 
-            return;
+         
+        }else{
+
+            RenderingEntity ent = createRenderingEntity(e);
+            dirtyEntities.push_back(ent);
+            e->setDirty(false);
         }
 
-        RenderingEntity ent = createRenderingEntity(e);
-        dirtyEntities.push_back(ent);
-        e->setDirty(false);
+        //handle children
+        const std::vector<Entity*> children = e->getChildren();
+        if (children.size() > 0) {
+            for (Entity* child : children) {
+                handleEntity(child, dirtyEntities);
+            }
+        }
 
     }
 
