@@ -9,7 +9,7 @@ namespace engine {
         Menu();
         virtual void update(EntityContext dep) override;
         void addMenuItem(std::string label, std::function<void()> callback);
-
+        void setSelectedIndex(uint8_t index);
     private:
         std::vector<std::unique_ptr<MenuItem>> m_menuItems;
         float m_spacing = 10.0f; //spacing between menu items

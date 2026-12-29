@@ -33,6 +33,7 @@ namespace rendering {
         void setMouseButtonCallback(std::function<void(int, int)> callback) { m_mouseButtonCallback = std::move(callback); }
         bool shouldStop() const { return m_shouldStop.load(std::memory_order_acquire); }
         void setDirtyEnts(std::vector<DirtyEntity> dirtyEnts);
+        void clearRenderingEntities();
     private:
         void start();
         void renderLoop();

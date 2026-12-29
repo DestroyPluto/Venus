@@ -203,6 +203,14 @@ void RenderingEngine::updateRenderCommand(const RenderingEntity& entity, RenderC
     command.update(entity);
 }
 
+void RenderingEngine::clearRenderingEntities() {
+    std::lock_guard<std::mutex> lock(m_RenderingMutex);
+    m_renderingEnts.clear();
+    m_UIEnts.clear();
+    m_worldEnts.clear();
+    m_textEnts.clear();
+}
+
 void RenderingEngine::createBasicRenderCommand(const RenderingEntity& entity) {
     auto [it, inserted] = m_renderingEnts.emplace(std::make_pair(entity.id, 
         std::make_unique<RenderCommand>(entity, m_defaultShader)));

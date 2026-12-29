@@ -9,6 +9,7 @@
 #include "UIEntity.h"
 #include "Menu.h"
 #include "Scene.h"
+#include <unordered_map>
 
 namespace engine {
 
@@ -21,6 +22,10 @@ namespace engine {
         std::vector<Entity*> getEntities();
 
         bool shouldExit() const { return m_shouldExit; }
+        void changeScene(const char* sceneName);
+
+        bool shouldClearScene() const { return m_shouldClearScene; }
+        void setShouldClearScene(bool shouldClear) { m_shouldClearScene = shouldClear; }
 
     private:
         std::shared_ptr<Keyboard> m_keyboard;
@@ -29,7 +34,10 @@ namespace engine {
 
         bool m_shouldExit = false;
 
-        std::string m_currentSceneName;
-        std::unordered_map<std::string, std::unique_ptr<Scene>> m_sceneMap;
+        const char* m_currentSceneName;
+        std::unordered_map<const char*, std::unique_ptr<Scene>> m_sceneMap;
+        bool m_shouldClearScene = false;
+
+        
     };
 }

@@ -7,7 +7,7 @@ namespace engine {
     class TitleScreen : public Scene {
     
     public:
-        TitleScreen(std::shared_ptr<Keyboard> keyboard, std::shared_ptr<TimeManager> timeManager, std::shared_ptr<Mouse> mouse);
+        TitleScreen(SceneContext context);
 
         virtual void update() override;
 

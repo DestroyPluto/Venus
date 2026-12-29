@@ -59,6 +59,12 @@ public:
             shouldExit = m_renderingEngine->shouldStop() || m_engine->shouldExit();
 
             m_engine->update();
+
+            if (m_engine->shouldClearScene()) {
+                m_renderingEngine->clearRenderingEntities();
+                m_engine->setShouldClearScene(false);
+            }
+
             
             if (m_engine->getEntities().size() > 0){
                 createRenderingEntities(m_engine->getEntities());

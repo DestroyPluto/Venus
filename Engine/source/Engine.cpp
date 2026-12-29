@@ -1,5 +1,6 @@
 #include "engine.h"
 #include "TitleScreen.h"
+#include "SceneOne.h"
 
 using namespace engine;
 
@@ -9,8 +10,13 @@ Engine::Engine(std::shared_ptr<Keyboard> keyboard, std::shared_ptr<TimeManager> 
     , m_mouse(mouse)
     {
 
-    m_sceneMap.emplace("TitleScreen", std::make_unique<TitleScreen>(keyboard, timeManager, mouse));
-    m_currentSceneName = "TitleScreen";
+    SceneContext sceneContext{this,{ keyboard, timeManager, mouse } };
+
+    m_sceneMap.emplace(SCENE_TITLE_SCREEN, std::make_unique<TitleScreen>(sceneContext));
+    m_sceneMap.emplace(SCENE_SCENE_ONE, std::make_unique<SceneOne>(sceneContext));
+
+    m_currentSceneName = SCENE_TITLE_SCREEN;
+
 }
 
 void Engine::update() {
@@ -29,4 +35,23 @@ std::vector<Entity*> Engine::getEntities() {
         return m_sceneMap[m_currentSceneName]->getEntities();
     }
     return std::vector<Entity*>();
+}
+
+void Engine::changeScene(const char* sceneName) {
+    Scene* currentScene = m_sceneMap[m_currentSceneName].get();
+
+    if (currentScene) {
+        setShouldClearScene(true);
+    }
+
+    m_currentSceneName = sceneName;
+
+    Scene* newScene = m_sceneMap[m_currentSceneName].get();
+    if (newScene) {
+        for (Entity* e : newScene->getEntities()) {
+            e->setDirty(true);
+        }
+    }
+
+
 }

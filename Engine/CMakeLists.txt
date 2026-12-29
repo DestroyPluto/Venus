@@ -23,8 +23,9 @@ add_library(Engine SHARED
 	"source/Mouse.cpp" 
 	"source/UI/Menu.cpp" 
 	"source/UI/MenuItem.cpp" 
-	"source/Scene.cpp" 
-	"source/Scenes/TitleScreen.cpp")
+	"source/Scenes/Scene.cpp" 
+	"source/Scenes/TitleScreen.cpp"
+	"source/Scenes/SceneOne.cpp")
 
 target_include_directories(Engine PUBLIC
 	${CMAKE_CURRENT_SOURCE_DIR}/include

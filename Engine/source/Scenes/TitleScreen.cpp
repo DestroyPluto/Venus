@@ -2,13 +2,14 @@
 
 using namespace engine;
 
-TitleScreen::TitleScreen(std::shared_ptr<Keyboard> keyboard, std::shared_ptr<TimeManager> timeManager, std::shared_ptr<Mouse> mouse)
-    : Scene(keyboard, timeManager, mouse) {
-    m_TitleMenu.addMenuItem("Start Game", []() { printf("Start Game\n"); });
+TitleScreen::TitleScreen(SceneContext context)
+    : Scene(context) {
+    m_TitleMenu.addMenuItem("Start Game", [this]() { printf("Start Game\n"); changeScene(SCENE_SCENE_ONE); });
     m_TitleMenu.addMenuItem("Options", []() { printf("Options\n"); });
     m_TitleMenu.addMenuItem("Exit", [this]() { printf("Exit\n"); m_shouldExit = true; });
 
-    m_Entities.push_back(&m_TitleMenu);
+    addUIEntity(&m_TitleMenu);
+
 }
 
 void TitleScreen::update() {

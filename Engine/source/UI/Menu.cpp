@@ -99,3 +99,12 @@ void Menu::recalculatePositions() {
 
 }
 
+void Menu::setSelectedIndex(uint8_t index) {
+    if (index >= m_menuItems.size()) {
+        return;
+    }
+    m_menuItems[m_selectedIndex]->setSelected(false);
+    m_selectedIndex = index;
+    m_menuItems[m_selectedIndex]->setSelected(true);
+    recalculatePositions();
+}
