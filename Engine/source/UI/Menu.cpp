@@ -68,7 +68,7 @@ void Menu::recalculatePositions() {
     float width = 0.0f;
     
     for (const auto& item : m_menuItems) {
-        float itemWidth = item->getMaxLength();
+        float itemWidth = item->getMaxLength() + m_spacing;
         if (itemWidth > width) {
             width = itemWidth;
         }
@@ -86,6 +86,7 @@ void Menu::recalculatePositions() {
         
         position.x = item->getScale().x / 2.0f;
         position.x -= width / 2.0f;
+        position.x += m_spacing;
 
 
         item->setPosition(position);

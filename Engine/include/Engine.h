@@ -8,6 +8,7 @@
 #include "Player.h"
 #include "UIEntity.h"
 #include "Menu.h"
+#include "Scene.h"
 
 namespace engine {
 
@@ -17,7 +18,7 @@ namespace engine {
         Engine(std::shared_ptr<Keyboard> keyboard, std::shared_ptr<TimeManager> timeManager, std::shared_ptr<Mouse> mouse);
         void update();
 
-        std::vector<Entity*> getEntities() { return m_Entities; }
+        std::vector<Entity*> getEntities();
 
         bool shouldExit() const { return m_shouldExit; }
 
@@ -26,13 +27,9 @@ namespace engine {
         std::shared_ptr<TimeManager> m_timeManager;
         std::shared_ptr<Mouse> m_mouse;
 
-        std::vector<Entity*> m_Entities;
-
-        Player m_playerEntity;
-        Menu m_mainMenu;
         bool m_shouldExit = false;
 
-        void updateEntity(Entity* entity, EntityContext context);
-        
+        std::string m_currentSceneName;
+        std::unordered_map<std::string, std::unique_ptr<Scene>> m_sceneMap;
     };
 }
