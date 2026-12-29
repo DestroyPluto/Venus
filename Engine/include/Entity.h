@@ -31,6 +31,8 @@ namespace engine {
         bool isUIEntity() const { return m_isUIEntity; }
         const std::vector<Entity*>& getChildren() const { return m_children; }
         void addChild(Entity* child);
+        void setActive(bool active);
+        bool isActive() const { return m_isActive; }
        
     protected:
         glm::vec3 m_position;
@@ -39,6 +41,7 @@ namespace engine {
 
         glm::vec4 m_colour;
         bool m_isUIEntity = false; //default to false, only UIEntity will set this to true.
+        bool m_isActive = true;
         std::vector<Entity*> m_children;
     private:
         GUID m_id;

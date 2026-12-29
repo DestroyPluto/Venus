@@ -18,6 +18,7 @@ namespace engine {
         std::string m_text;
         FontDetails m_fontDetails;
         glm::vec4 m_fontColour = glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);
+
     private:
         UIAnchor m_anchor = UI_ANCHOR_CENTER; //default to center, can be changed later.
        

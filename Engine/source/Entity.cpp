@@ -35,12 +35,28 @@ glm::vec3 Entity::getScale() const {
 
 void Entity::setDirty(bool dirty) {
     m_dirty = dirty;
-    if(m_parent)
+    if(m_parent && m_parent->isDirty() != dirty)
         m_parent->setDirty(dirty);
+    for (Entity* child : m_children) {
+        if (child->isDirty() != dirty)
+            child->setDirty(dirty);
+    }
 }
 
 void Entity::addChild(Entity* child) {
     m_children.push_back(child);
     child->m_parent = this;
     setDirty(true); //mark this entity as dirty since it has a new child.
+}
+
+void Entity::setActive(bool active) {
+    m_isActive = active;
+    if (m_parent && m_parent->isActive() != active)
+        m_parent->setActive(active);
+
+    for (Entity* child : m_children) {
+        if (child->isActive() != active)
+            child->setActive(active);
+    }
+    setDirty(true);
 }

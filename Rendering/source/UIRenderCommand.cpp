@@ -26,6 +26,8 @@ void UIRenderCommand::update(const RenderingEntity& entity) {
     updateModelMatrix();
 
     m_vertexColour = entity.baseColour;
+
+    m_isActive = entity.isActive;
 }
 
 void UIRenderCommand::updateAnchor(glm::vec4 uiAnchors) {

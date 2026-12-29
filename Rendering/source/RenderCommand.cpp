@@ -34,7 +34,7 @@ void RenderCommand::update(const RenderingEntity& entity) {
     m_modelMatrix = glm::scale(m_modelMatrix, entity.transform.scale);
 
     m_vertexColour = entity.baseColour;
-
+    m_isActive = entity.isActive;
 }
 
 float RenderCommand::clampToLayer(float z, EntityType type) {
@@ -54,6 +54,7 @@ float RenderCommand::clampToLayer(float z, EntityType type) {
 
 void RenderCommand::execute() {
     //only render if there is a valid shader to use.
+    if (!m_isActive) return;
     
     if (auto shader = m_shader.lock()) {
         shader->Bind();

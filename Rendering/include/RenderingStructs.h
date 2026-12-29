@@ -32,6 +32,7 @@ namespace rendering{
         EntityType type;
         glm::vec4 baseColour;
         Transform transform;
+        bool isActive = true;
     } RenderingEntity;
 
     typedef struct fontType {

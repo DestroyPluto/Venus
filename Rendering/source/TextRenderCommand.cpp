@@ -28,6 +28,7 @@ void TextRenderCommand::update(const RenderingEntity& entity) {
 }
 
 void TextRenderCommand::execute() {
+    if (!m_isActive) return;
     m_shader.lock()->Bind();
     m_shader.lock()->setUniform("colour", m_vertexColour);
 

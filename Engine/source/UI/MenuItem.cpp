@@ -32,7 +32,6 @@ void MenuItem::setSelected(bool selected) {
 
 }
 
-
 void MenuItem::calculateLength() {
     float length = m_label.getText().length() * 30.0f; //approximate length of the text, this is a rough estimate and should be improved later.
     setScale(glm::vec3(length, 65.0f, 1.0f));

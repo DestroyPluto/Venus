@@ -19,6 +19,8 @@ namespace engine {
 
         std::vector<Entity*> getEntities() { return m_Entities; }
 
+        bool shouldExit() const { return m_shouldExit; }
+
     private:
         std::shared_ptr<Keyboard> m_keyboard;
         std::shared_ptr<TimeManager> m_timeManager;
@@ -28,6 +30,9 @@ namespace engine {
 
         Player m_playerEntity;
         Menu m_mainMenu;
+        bool m_shouldExit = false;
+
+        void updateEntity(Entity* entity, EntityContext context);
         
     };
 }

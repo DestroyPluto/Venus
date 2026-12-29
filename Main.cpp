@@ -56,16 +56,14 @@ public:
             uint64_t deltaTime = delta.count();
             m_timeManager->setDeltaTime(deltaTime);
 
-            shouldExit = m_renderingEngine->shouldStop();
+            shouldExit = m_renderingEngine->shouldStop() || m_engine->shouldExit();
 
-            if (m_keyboard->getKeyPressed(Keyboard::KEY_ESCAPE)) {
-                shouldExit = true;
-            }
             m_engine->update();
-
+            
             if (m_engine->getEntities().size() > 0){
                 createRenderingEntities(m_engine->getEntities());
             }
+
         }
 
         m_renderingEngine->close();
@@ -102,6 +100,7 @@ private:
     }
 
     void handleEntity(Entity* e, std::vector<DirtyEntity>& dirtyEntities) {
+
         if (e->isUIEntity()) {
 
             engine::UIEntity* uiEntity = static_cast<engine::UIEntity*>(e);
@@ -141,6 +140,7 @@ private:
         ent.transform.rotation = e->getRotation();
         ent.transform.scale = e->getScale();
         ent.baseColour = e->getColour();
+        ent.isActive = e->isActive();
         return ent;
     }
 
@@ -153,6 +153,7 @@ private:
         ent.transform.scale = e->getScale();
         ent.baseColour = e->getColour();
         ent.anchor = (rendering::UIAnchor)e->getAnchor();
+        ent.isActive = e->isActive();
         return ent;
     }
 
@@ -173,6 +174,7 @@ private:
         ent.anchor = (rendering::UIAnchor)uiEntity->getAnchor();
         ent.font = findFontType(uiEntity->getFontDetails()); 
         ent.text = uiEntity->getText();
+        ent.isActive = uiEntity->isActive();
         return ent;
     }
 
