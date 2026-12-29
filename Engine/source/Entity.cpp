@@ -10,5 +10,37 @@ Entity::Entity() {
 
     m_colour = glm::vec4(0.0f, 0.5f, 0.5f, 1.0f);
     m_dirty = true; //always start off dirty so that the rendering engine will create it on the first frame.
+    m_children = std::vector<Entity*>();
 }
 
+glm::vec3 Entity::getPosition() const {
+
+    if(m_parent)
+        return m_parent->getPosition() + m_position;
+    return m_position;
+}
+
+glm::vec3 Entity::getRotation() const {
+    if (m_parent)
+        return m_parent->getRotation() + m_rotation;
+    return m_rotation;
+}
+
+glm::vec3 Entity::getScale() const {
+    if (m_parent)
+        return m_parent->getScale() * m_scale;
+    return m_scale;
+}
+
+
+void Entity::setDirty(bool dirty) {
+    m_dirty = dirty;
+    if(m_parent)
+        m_parent->setDirty(dirty);
+}
+
+void Entity::addChild(Entity* child) {
+    m_children.push_back(child);
+    child->m_parent = this;
+    setDirty(true); //mark this entity as dirty since it has a new child.
+}

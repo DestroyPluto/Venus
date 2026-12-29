@@ -171,7 +171,7 @@ private:
         float textHeight = e->getFontDetails().size;
         glm::vec3 textPos = parentPos;
         textPos.x -= parentWidth / 2.0f;
-        textPos.y -= textHeight / 4.0f;
+        textPos.y -= textHeight / 2.0f;
         return textPos;
     }
 

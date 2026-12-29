@@ -14,6 +14,7 @@ Engine::Engine(std::shared_ptr<Keyboard> keyboard, std::shared_ptr<TimeManager> 
     m_UIEntity2.setText("Child Entity");
     m_UIEntity.addChild(&m_UIEntity2);
     m_UIEntity.setColour(glm::vec4(1.0f, 0.0f, 0.0f, 1.0f)); //set child entity to red color
+    m_UIEntity.setScale(glm::vec3(120.0f, 48.0f, 1.0f));
 }
 
 void Engine::update() {

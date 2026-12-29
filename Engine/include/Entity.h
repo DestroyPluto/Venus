@@ -17,20 +17,20 @@ namespace engine {
 
         //getters and setters
         GUID& getId() { return m_id; }
-        glm::vec3 getPosition() const { return m_position; }
-        glm::vec3 getRotation() const { return m_rotation; }
-        glm::vec3 getScale() const { return m_scale; }
+        glm::vec3 getPosition() const;
+        glm::vec3 getRotation() const;
+        glm::vec3 getScale() const;
         glm::vec4 getColour() const { return m_colour; }
         void setPosition(const glm::vec3& position) { m_position = position; setDirty(true); }
         void setRotation(const glm::vec3& rotation) { m_rotation = rotation; setDirty(true); }
         void setScale(const glm::vec3& scale) { m_scale = scale; setDirty(true); }
         void setColour(const glm::vec4& colour) { m_colour = colour; setDirty(true); }
         bool isDirty() const { return m_dirty; }
-        void setDirty(bool dirty) { m_dirty = dirty; }
+        void setDirty(bool dirty);
 
         bool isUIEntity() const { return m_isUIEntity; }
         const std::vector<Entity*>& getChildren() const { return m_children; }
-        void addChild(Entity* child) { m_children.push_back(child); child->m_parent = this; }
+        void addChild(Entity* child);
        
     protected:
         glm::vec3 m_position;
