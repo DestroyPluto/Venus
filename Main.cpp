@@ -1,6 +1,7 @@
 #include <iostream>
 #include "RenderingEngine.h"
 #include "Keyboard.h"
+#include "Mouse.h"
 #include <memory>
 #include <thread>
 #include "RenderingStructs.h"
@@ -19,14 +20,21 @@ public:
         m_renderingEngine = std::make_shared<RenderingEngine>();
         m_keyboard = std::make_shared<Keyboard>();
         m_timeManager = std::make_shared<TimeManager>();
-
-        m_engine = std::make_shared<Engine>(m_keyboard, m_timeManager);
+        m_mouse = std::make_shared<Mouse>();
+        m_engine = std::make_shared<Engine>(m_keyboard, m_timeManager, m_mouse);
 
         m_renderingEngine->setKeyCallback([this](int key, int action) {
             //printf("Key callback: key=%d, action=%d\n", key, action);
             m_keyboard->setKey(key, action);
         });
-        
+        m_renderingEngine->setMouseCallback([this](double x, double y) {
+            //printf("Mouse callback: x=%f, y=%f\n", x, y);
+            m_mouse->setMousePosition(x, y);
+        });
+        m_renderingEngine->setMouseButtonCallback([this](int button, int action) {
+            m_mouse->setButton(button, action);
+        });
+
     }
 
     void run() {
@@ -36,7 +44,6 @@ public:
         while (!m_renderingEngine->isInitialized()) {
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
-
        
         auto currentTime = std::chrono::high_resolution_clock::now();
         auto lastTime = std::chrono::high_resolution_clock::now();
@@ -72,6 +79,7 @@ private:
     std::shared_ptr<TimeManager> m_timeManager;
     std::shared_ptr<Keyboard> m_keyboard;
     std::shared_ptr<Engine> m_engine;
+    std::shared_ptr<Mouse> m_mouse;
 
 
     void createRenderingEntities(std::vector<Entity*> entities) {
@@ -97,7 +105,6 @@ private:
         m_renderingEngine->setDirtyEnts(dirtyEntities);
 
     }
-
 
     void handleEntity(Entity* e, std::vector<DirtyEntity>& dirtyEntities) const {
         if (e->isUIEntity()) {

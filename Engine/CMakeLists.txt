@@ -19,7 +19,7 @@ add_library(Engine SHARED
 	"source/UI/UIEntity.cpp"
 	"source/GUID.cpp" 
 	"source/UI/TextEntity.cpp"
-)
+ "include/UI/Button.h" "source/UI/Button.cpp" "include/Mouse.h" "source/Mouse.cpp")
 
 target_include_directories(Engine PUBLIC
 	${CMAKE_CURRENT_SOURCE_DIR}/include

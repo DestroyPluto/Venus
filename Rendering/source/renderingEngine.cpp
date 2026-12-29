@@ -28,6 +28,12 @@ void RenderingEngine::mouse_callback(GLFWwindow* window, double xPos, double yPo
     float x = 2 * ((float)xPos / (float)windowX) - 1;
     float y = 2 * ((float)yPos / (float)windowY) - 1;
     y = -y;
+
+    float halfScale = (renderingEngine->m_UIScale / 2.0f);
+
+    x *= renderingEngine->m_UIScale * renderingEngine->m_aspectRatio;
+    y *= renderingEngine->m_UIScale;
+
     renderingEngine->m_mouseCallback(x, y);
 }
 

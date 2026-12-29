@@ -2,11 +2,13 @@
 #include <memory>
 #include "Keyboard.h"
 #include "TimeManager.h"
+#include "Mouse.h"
 
 namespace engine {
     typedef struct entityContext {
         std::weak_ptr<Keyboard> keyboard;
         std::weak_ptr<TimeManager> timeManager;
+        std::weak_ptr<Mouse> mouse;
     } EntityContext;
 
     typedef struct fontDetails {
